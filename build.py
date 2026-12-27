@@ -199,6 +199,22 @@ ARTICLE_CSS = """
   color: var(--fg);
   text-decoration: none;
 }
+.toc {
+  margin: 0 0 32px;
+}
+.toc ul {
+  margin: 0;
+  padding-left: 0;
+  list-style: none;
+  font-size: 1rem;
+  line-height: 1.9;
+}
+.toc li {
+  margin: 2px 0;
+}
+.toc a {
+  color: var(--accent);
+}
 article h1 {
   margin: 0 0 24px;
   font-size: 32px;
@@ -207,6 +223,7 @@ article h1 {
 }
 article h2 {
   margin: 34px 0 14px;
+  scroll-margin-top: 20px;
   padding-top: 8px;
   font-size: 1.25rem;
   font-weight: 700;
@@ -371,6 +388,9 @@ article figcaption {
     line-height: 2;
   }
   article ul, article ol {
+    font-size: 17px;
+  }
+  .toc ul {
     font-size: 17px;
   }
   article table {
@@ -691,7 +711,34 @@ def home_page(items: list[tuple[Path, dict]]) -> str:
 """
 
 
+def add_toc(body_html: str) -> tuple[str, str]:
+    headings: list[tuple[str, str]] = []
+
+    def add_id(match: re.Match) -> str:
+        inner = match.group(1)
+        heading_id = f"sec-{len(headings) + 1}"
+        text = re.sub(r"<[^>]+>", "", inner)
+        headings.append((heading_id, text))
+        return f'<h2 id="{heading_id}">{inner}</h2>'
+
+    body = re.sub(r"<h2>(.*?)</h2>", add_id, body_html, flags=re.S)
+    if not headings:
+        return body, ""
+
+    items = "".join(
+        f'<li><a href="#{heading_id}">{text}</a></li>'
+        for heading_id, text in headings
+    )
+    toc_html = (
+        '<nav class="toc" aria-label="目录">'
+        f"<ul>{items}</ul>"
+        "</nav>"
+    )
+    return body, toc_html
+
+
 def article_page(meta: dict, body_html: str, root_rel: str, literature_dir: Path) -> str:
+    body_html, toc_html = add_toc(body_html)
     page_title = meta["title_zh"] or meta["title"]
     meta_html = "".join(
         [
@@ -726,6 +773,7 @@ def article_page(meta: dict, body_html: str, root_rel: str, literature_dir: Path
       </div>
       {pdf_link}
     </header>
+    {toc_html}
     <article>
 {body_html}
     </article>
