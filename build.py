@@ -10,7 +10,7 @@
 根目录 index.html 也由本脚本生成，卡片显示：
 论文原文标题、作者、发表时间、发表期刊，并按 imported_at 倒序排列。
 
-只依赖 Python 标准库，主题色与旧项目保持一致：#a31f34。
+Python 脚本本身只依赖标准库；渲染含数学公式的论文时，构建阶段会调用 Node.js + KaTeX。
 用法（在项目根目录执行）：
     python3 build.py
 """
@@ -245,9 +245,6 @@ article p {
   text-align: justify;
   text-indent: 2em;
 }
-article p + p {
-  margin-top: 0;
-}
 article ul, article ol {
   margin: 0 0 18px;
   padding-left: 1.5em;
@@ -261,7 +258,6 @@ article blockquote {
   border-left: 4px solid var(--accent);
   border-radius: 0 8px 8px 0;
 }
-article blockquote p { margin: 0; }
 article code {
   padding: 0.12em 0.35em;
   background: var(--code-bg);
@@ -283,13 +279,6 @@ article table {
   border-collapse: collapse;
   font-size: 15px;
 }
-article caption {
-  caption-side: top;
-  margin-bottom: 10px;
-  color: var(--muted);
-  font-size: 14px;
-  text-align: left;
-}
 article th, article td {
   padding: 10px 12px;
   border: 1px solid var(--border);
@@ -298,9 +287,6 @@ article th, article td {
   text-align: left;
   vertical-align: top;
 }
-article th {
-  background: transparent;
-}
 article hr {
   margin: 32px 0;
   border: 0;
@@ -308,7 +294,6 @@ article hr {
 }
 .math-display {
   margin: 20px 0;
-  overflow-x: auto;
 }
 .math-display .katex-display {
   margin: 0;
@@ -322,10 +307,6 @@ article img {
 }
 article figure {
   margin: 26px 0;
-  padding: 0;
-  background: transparent;
-  border: 0;
-  border-radius: 0;
 }
 article figcaption {
   margin: 12px 0 0;
@@ -612,32 +593,6 @@ def markdown_to_html(md: str) -> str:
             out.append(f"<blockquote>{markdown_to_html(chr(10).join(quote))}</blockquote>")
             continue
 
-        # 表格
-        if (
-            "|" in line
-            and i + 1 < len(lines)
-            and re.match(r"^\s*\|?[\s:-]+\|[\s|:-]*$", lines[i + 1])
-        ):
-            def cells(row: str) -> list[str]:
-                return [c.strip() for c in row.strip().strip("|").split("|")]
-
-            header = cells(line)
-            i += 2
-            rows: list[list[str]] = []
-            while i < len(lines) and "|" in lines[i] and lines[i].strip():
-                rows.append(cells(lines[i]))
-                i += 1
-            table = ["<table><thead><tr>"]
-            table += [f"<th>{inline(c)}</th>" for c in header]
-            table.append("</tr></thead><tbody>")
-            for row in rows:
-                table.append("<tr>")
-                table += [f"<td>{inline(c)}</td>" for c in row]
-                table.append("</tr>")
-            table.append("</tbody></table>")
-            out.append("".join(table))
-            continue
-
         # 无序列表
         if re.match(r"^\s*[-*+]\s+", line):
             items: list[str] = []
@@ -689,7 +644,7 @@ def find_markdown(literature_dir: Path) -> Path | None:
     return None
 
 
-def load_meta(literature_dir: Path) -> dict:
+def load_meta(literature_dir: Path, md_path: Path | None = None) -> dict:
     meta_path = literature_dir / "meta.json"
     meta: dict = {}
     if meta_path.exists():
@@ -701,7 +656,8 @@ def load_meta(literature_dir: Path) -> dict:
     else:
         authors = str(raw_authors)
 
-    md_path = find_markdown(literature_dir)
+    if md_path is None:
+        md_path = find_markdown(literature_dir)
     title = str(meta.get("title") or first_h1(md_path) or literature_dir.name)
     return {
         "title": title,
@@ -715,15 +671,19 @@ def load_meta(literature_dir: Path) -> dict:
     }
 
 
-def collect_literatures() -> list[tuple[Path, dict]]:
-    items: list[tuple[Path, dict]] = []
+def collect_literatures() -> list[tuple[Path, Path, dict]]:
+    items: list[tuple[Path, Path, dict]] = []
     if not DATA.exists():
         return items
     for literature_dir in DATA.iterdir():
-        if literature_dir.is_dir() and find_markdown(literature_dir) is not None:
-            items.append((literature_dir, load_meta(literature_dir)))
+        if not literature_dir.is_dir():
+            continue
+        md_path = find_markdown(literature_dir)
+        if md_path is None:
+            continue
+        items.append((literature_dir, md_path, load_meta(literature_dir, md_path)))
     items.sort(
-        key=lambda item: (item[1]["imported_at"], item[0].name),
+        key=lambda item: (item[2]["imported_at"], item[0].name),
         reverse=True,
     )
     return items
@@ -744,9 +704,9 @@ def meta_value(value: str) -> str:
     return f'<span class="meta-text">{html.escape(value)}</span>'
 
 
-def home_page(items: list[tuple[Path, dict]]) -> str:
+def home_page(items: list[tuple[Path, Path, dict]]) -> str:
     cards: list[str] = []
-    for path, meta in items:
+    for path, _md_path, meta in items:
         rel = path.relative_to(ROOT).as_posix()
         meta_html = "".join(
             [
@@ -876,10 +836,7 @@ def article_page(meta: dict, body_html: str, root_rel: str, literature_dir: Path
 def build() -> None:
     items = collect_literatures()
 
-    for literature_dir, meta in items:
-        md_path = find_markdown(literature_dir)
-        if md_path is None:
-            continue
+    for literature_dir, md_path, meta in items:
         body = markdown_to_html(md_path.read_text(encoding="utf-8"))
         root_rel = "../" * len(literature_dir.relative_to(ROOT).parts)
         out_path = literature_dir / "index.html"

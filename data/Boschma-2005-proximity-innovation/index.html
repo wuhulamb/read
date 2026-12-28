@@ -136,9 +136,6 @@ article p {
   text-align: justify;
   text-indent: 2em;
 }
-article p + p {
-  margin-top: 0;
-}
 article ul, article ol {
   margin: 0 0 18px;
   padding-left: 1.5em;
@@ -152,7 +149,6 @@ article blockquote {
   border-left: 4px solid var(--accent);
   border-radius: 0 8px 8px 0;
 }
-article blockquote p { margin: 0; }
 article code {
   padding: 0.12em 0.35em;
   background: var(--code-bg);
@@ -174,13 +170,6 @@ article table {
   border-collapse: collapse;
   font-size: 15px;
 }
-article caption {
-  caption-side: top;
-  margin-bottom: 10px;
-  color: var(--muted);
-  font-size: 14px;
-  text-align: left;
-}
 article th, article td {
   padding: 10px 12px;
   border: 1px solid var(--border);
@@ -189,9 +178,6 @@ article th, article td {
   text-align: left;
   vertical-align: top;
 }
-article th {
-  background: transparent;
-}
 article hr {
   margin: 32px 0;
   border: 0;
@@ -199,7 +185,6 @@ article hr {
 }
 .math-display {
   margin: 20px 0;
-  overflow-x: auto;
 }
 .math-display .katex-display {
   margin: 0;
@@ -213,10 +198,6 @@ article img {
 }
 article figure {
   margin: 26px 0;
-  padding: 0;
-  background: transparent;
-  border: 0;
-  border-radius: 0;
 }
 article figcaption {
   margin: 12px 0 0;
