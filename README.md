@@ -14,4 +14,4 @@ python3 build.py
 
 ## 添加新论文
 
-详细规范见 [AGENTS.md](AGENTS.md)。
+论文整理规范见 [PAPER_ORGANIZATION.md](PAPER_ORGANIZATION.md)，通用协作说明见 [AGENTS.md](AGENTS.md)。
