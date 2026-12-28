@@ -20,10 +20,13 @@ from __future__ import annotations
 import html
 import json
 import re
+import subprocess
+from functools import lru_cache
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 DATA = ROOT / "data"
+KATEX_SCRIPT = ROOT / "render_math.js"
 
 BASE_CSS = """
 :root {
@@ -303,6 +306,13 @@ article hr {
   border: 0;
   border-top: 1px solid var(--border);
 }
+.math-display {
+  margin: 20px 0;
+  overflow-x: auto;
+}
+.math-display .katex-display {
+  margin: 0;
+}
 article img {
   display: block;
   max-width: 100%;
@@ -340,6 +350,29 @@ article figcaption {
 .data-block table {
   margin: 0;
   font-size: 15px;
+}
+.table-scroll {
+  overflow-x: auto;
+}
+.data-block .regression-table {
+  min-width: 680px;
+  font-size: 12px;
+}
+.data-block .regression-table.wide {
+  min-width: 880px;
+}
+.data-block .regression-table th,
+.data-block .regression-table td {
+  padding: 6px 8px;
+  white-space: nowrap;
+}
+.data-block .table-note {
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+  text-align: left;
+  text-indent: 0;
 }
 .summary-list {
   margin: 0;
@@ -407,6 +440,21 @@ article figcaption {
 """
 
 
+@lru_cache(maxsize=None)
+def render_math(tex: str, display_mode: bool) -> str:
+    payload = json.dumps({"tex": tex, "displayMode": display_mode}, ensure_ascii=False)
+    result = subprocess.run(
+        ["node", str(KATEX_SCRIPT)],
+        input=payload,
+        text=True,
+        capture_output=True,
+        cwd=ROOT,
+    )
+    if result.returncode != 0:
+        raise RuntimeError(f"KaTeX render failed for {tex!r}: {result.stderr.strip()}")
+    return result.stdout
+
+
 def inline(text: str) -> str:
     """处理行内 Markdown：代码、脚注、链接、图片、粗体、斜体。"""
     parts: list[str] = []
@@ -419,6 +467,17 @@ def inline(text: str) -> str:
     text = re.sub(
         r"`([^`]+)`",
         lambda m: stash(f"<code>{html.escape(m.group(1))}</code>"),
+        text,
+    )
+    # 行内数学公式（构建阶段由 KaTeX 渲染为 HTML + MathML）
+    text = re.sub(
+        r"\$\$([^$]+)\$\$",
+        lambda m: stash(render_math(m.group(1).strip(), True)),
+        text,
+    )
+    text = re.sub(
+        r"\$([^$\n]+)\$",
+        lambda m: stash(render_math(m.group(1).strip(), False)),
         text,
     )
     # 脚注引用
@@ -459,7 +518,7 @@ def markdown_to_html(md: str) -> str:
     def is_block_start(line: str) -> bool:
         return bool(
             re.match(
-                r"^\s{0,3}(#{1,6}\s|```|>|[-*+]\s|\d+\.\s|\[\^[^\]]+\]:|([-*_]\s*){3,}$|<)",
+                r"^\s{0,3}(#{1,6}\s|```|\$\$|>|[-*+]\s|\d+\.\s|\[\^[^\]]+\]:|([-*_]\s*){3,}$|<)",
                 line,
             )
         )
@@ -478,6 +537,31 @@ def markdown_to_html(md: str) -> str:
                 block.append(lines[i])
                 i += 1
             out.append("\n".join(block))
+            continue
+
+        # 独立数学公式 $$ ... $$
+        if line.strip().startswith("$$"):
+            first = line.strip()[2:]
+            content: list[str] = []
+            if first.endswith("$$") and len(first) > 2:
+                tex = first[:-2]
+                i += 1
+            else:
+                if first:
+                    content.append(first)
+                i += 1
+                while i < len(lines) and not lines[i].strip().endswith("$$"):
+                    content.append(lines[i])
+                    i += 1
+                if i < len(lines):
+                    last = lines[i].strip()
+                    if last != "$$":
+                        content.append(last[:-2])
+                    i += 1
+                tex = "\n".join(content)
+            out.append(
+                f'<div class="math-display">{render_math(tex.strip(), True)}</div>'
+            )
             continue
 
         # 脚注定义 [^1]: ...
@@ -739,6 +823,12 @@ def add_toc(body_html: str) -> tuple[str, str]:
 
 def article_page(meta: dict, body_html: str, root_rel: str, literature_dir: Path) -> str:
     body_html, toc_html = add_toc(body_html)
+    katex_css = ""
+    if 'class="katex"' in body_html:
+        katex_css = (
+            f'  <link rel="stylesheet" '
+            f'href="{html.escape(root_rel)}assets/katex/katex.min.css">\n'
+        )
     page_title = meta["title_zh"] or meta["title"]
     meta_html = "".join(
         [
@@ -758,7 +848,7 @@ def article_page(meta: dict, body_html: str, root_rel: str, literature_dir: Path
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{html.escape(page_title)}</title>
-  <style>
+{katex_css}  <style>
 {BASE_CSS.strip()}
 {ARTICLE_CSS.strip()}
   </style>

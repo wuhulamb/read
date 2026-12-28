@@ -197,6 +197,13 @@ article hr {
   border: 0;
   border-top: 1px solid var(--border);
 }
+.math-display {
+  margin: 20px 0;
+  overflow-x: auto;
+}
+.math-display .katex-display {
+  margin: 0;
+}
 article img {
   display: block;
   max-width: 100%;
@@ -234,6 +241,29 @@ article figcaption {
 .data-block table {
   margin: 0;
   font-size: 15px;
+}
+.table-scroll {
+  overflow-x: auto;
+}
+.data-block .regression-table {
+  min-width: 680px;
+  font-size: 12px;
+}
+.data-block .regression-table.wide {
+  min-width: 880px;
+}
+.data-block .regression-table th,
+.data-block .regression-table td {
+  padding: 6px 8px;
+  white-space: nowrap;
+}
+.data-block .table-note {
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+  text-align: left;
+  text-indent: 0;
 }
 .summary-list {
   margin: 0;

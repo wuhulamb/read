@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>相关多样性、无关多样性与区域经济增长</title>
+  <link rel="stylesheet" href="../../assets/katex/katex.min.css">
+  <style>
+:root {
+  --accent: #a31f34;
+  --fg: #24212b;
+  --muted: #6a6570;
+  --border: #e6e2ea;
+  --bg: #faf9fb;
+  --code-bg: #f7f2f3;
+  --quote-bg: #fbf4f5;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 64px 24px;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: system-ui, "PingFang SC", "Noto Sans CJK SC", "Source Han Sans SC", sans-serif;
+  line-height: 1.6;
+}
+main {
+  max-width: 760px;
+  margin: 0 auto;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.back {
+  margin-bottom: 24px;
+  font-size: 15px;
+}
+
+.meta-item {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  min-width: 0;
+  max-width: 100%;
+}
+.meta-label {
+  flex: none;
+  color: var(--muted);
+}
+.meta-text {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 640px) {
+  body {
+    padding: 40px 20px;
+  }
+}
+.paper-header {
+  margin-bottom: 36px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--border);
+}
+.original-title {
+  margin: 0 0 8px;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.55;
+  letter-spacing: 0.01em;
+}
+.paper-meta-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 8px 24px;
+  margin-top: 12px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.paper-links {
+  margin: 16px 0 0;
+  font-size: 15px;
+}
+.paper-links a {
+  display: inline-block;
+  padding: 6px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--fg);
+}
+.paper-links a:hover {
+  border-color: var(--accent);
+  color: var(--fg);
+  text-decoration: none;
+}
+.toc {
+  margin: 0 0 32px;
+}
+.toc ul {
+  margin: 0;
+  padding-left: 0;
+  list-style: none;
+  font-size: 1rem;
+  line-height: 1.9;
+}
+.toc li {
+  margin: 2px 0;
+}
+.toc a {
+  color: var(--accent);
+}
+article h1 {
+  margin: 0 0 24px;
+  font-size: 32px;
+  line-height: 1.35;
+  letter-spacing: 0.02em;
+}
+article h2 {
+  margin: 34px 0 14px;
+  scroll-margin-top: 20px;
+  padding-top: 8px;
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.75rem;
+  letter-spacing: 0;
+}
+article h3 {
+  margin: 28px 0 10px;
+  font-size: 18px;
+  color: var(--muted);
+}
+article p {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.95;
+  text-align: justify;
+  text-indent: 2em;
+}
+article p + p {
+  margin-top: 0;
+}
+article ul, article ol {
+  margin: 0 0 18px;
+  padding-left: 1.5em;
+  font-size: 17px;
+}
+article li { margin: 6px 0; }
+article blockquote {
+  margin: 0 0 20px;
+  padding: 12px 18px;
+  background: var(--quote-bg);
+  border-left: 4px solid var(--accent);
+  border-radius: 0 8px 8px 0;
+}
+article blockquote p { margin: 0; }
+article code {
+  padding: 0.12em 0.35em;
+  background: var(--code-bg);
+  border-radius: 4px;
+  font-size: 0.92em;
+}
+article pre {
+  margin: 0 0 20px;
+  padding: 16px 18px;
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow-x: auto;
+}
+article pre code { padding: 0; background: none; }
+article table {
+  width: 100%;
+  margin: 24px 0;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+article caption {
+  caption-side: top;
+  margin-bottom: 10px;
+  color: var(--muted);
+  font-size: 14px;
+  text-align: left;
+}
+article th, article td {
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  color: var(--fg);
+  font-weight: 400;
+  text-align: left;
+  vertical-align: top;
+}
+article th {
+  background: transparent;
+}
+article hr {
+  margin: 32px 0;
+  border: 0;
+  border-top: 1px solid var(--border);
+}
+.math-display {
+  margin: 20px 0;
+  overflow-x: auto;
+}
+.math-display .katex-display {
+  margin: 0;
+}
+article img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+  border-radius: 8px;
+}
+article figure {
+  margin: 26px 0;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+}
+article figcaption {
+  margin: 12px 0 0;
+  color: var(--fg);
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.8;
+  text-align: left;
+}
+.data-block {
+  margin: 26px 0;
+}
+.data-block .block-caption {
+  margin: 0 0 12px;
+  color: var(--fg);
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.8;
+  text-indent: 0;
+  text-align: left;
+}
+.data-block table {
+  margin: 0;
+  font-size: 15px;
+}
+.table-scroll {
+  overflow-x: auto;
+}
+.data-block .regression-table {
+  min-width: 680px;
+  font-size: 12px;
+}
+.data-block .regression-table.wide {
+  min-width: 880px;
+}
+.data-block .regression-table th,
+.data-block .regression-table td {
+  padding: 6px 8px;
+  white-space: nowrap;
+}
+.data-block .table-note {
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+  text-align: left;
+  text-indent: 0;
+}
+.summary-list {
+  margin: 0;
+  padding-left: 1.35em;
+  font-size: 15px;
+  line-height: 1.75;
+}
+.summary-list li {
+  margin: 6px 0;
+}
+.footnote {
+  margin: 0 0 12px;
+  padding-left: 1.5em;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.85;
+  text-indent: -1.5em;
+}
+.footnote .fn-num {
+  margin-right: 0.25em;
+  color: var(--accent);
+  font-weight: 600;
+}
+.fn-ref {
+  padding: 0 1px;
+  font-size: 0.72em;
+  line-height: 0;
+}
+.fn-ref a {
+  padding: 0 1px;
+}
+.fn-back {
+  margin-left: 0.35em;
+  color: var(--accent);
+  text-decoration: none;
+}
+.fn-back:hover {
+  text-decoration: none;
+}
+@media (max-width: 640px) {
+  article h1 {
+    font-size: 27px;
+  }
+  article p {
+    font-size: 17px;
+    line-height: 2;
+  }
+  article ul, article ol {
+    font-size: 17px;
+  }
+  .toc ul {
+    font-size: 17px;
+  }
+  article table {
+    font-size: 14px;
+  }
+  article pre {
+    font-size: 15px;
+  }
+  .paper-meta-grid {
+    grid-template-columns: minmax(0, 1fr);
+    font-size: 15px;
+  }
+}
+  </style>
+</head>
+<body>
+  <main>
+    <nav class="back"><a href="../../index.html">← 返回首页</a></nav>
+    <header class="paper-header">
+      <p class="original-title">Related Variety, Unrelated Variety and Regional Economic Growth</p>
+      <div class="paper-meta-grid">
+        <span class="meta-item"><span class="meta-label">作者：</span><span class="meta-text">Koen Frenken, Frank Van Oort, Thijs Verburg</span></span><span class="meta-item"><span class="meta-label">发表时间：</span><span class="meta-text">2007</span></span><span class="meta-item"><span class="meta-label">期刊：</span><span class="meta-text">Regional Studies</span></span><span class="meta-item"><span class="meta-label">DOI：</span><span class="meta-text">10.1080/00343400601120296</span></span>
+      </div>
+      <p class="paper-links"><a href="paper.pdf">查看 PDF 原文</a></p>
+    </header>
+    <nav class="toc" aria-label="目录"><ul><li><a href="#sec-1">摘要</a></li><li><a href="#sec-2">1. 引言</a></li><li><a href="#sec-3">2. 集聚经济学</a></li><li><a href="#sec-4">3. 相关多样性与无关多样性</a></li><li><a href="#sec-5">4. 荷兰区域增长的假设检验</a></li><li><a href="#sec-6">5. 结果</a></li><li><a href="#sec-7">6. 结论与政策含义</a></li><li><a href="#sec-8">致谢</a></li><li><a href="#sec-9">注释</a></li><li><a href="#sec-10">参考文献</a></li></ul></nav>
+    <article>
+<h1>相关多样性、无关多样性与区域经济增长</h1>
+<h2 id="sec-1">摘要</h2>
+<p>在经济理论中，可以区分两类多样性：一类是作为区域知识溢出来源的多样性，称为雅各布斯外部性；另一类是作为保护区域免受外部冲击的投资组合的多样性。本文认为，雅各布斯外部性最好用相关多样性（部门内部）来衡量，而投资组合论点则更好地由无关多样性（部门之间）来刻画。本文引入一种基于熵测度的方法来计算相关多样性与无关多样性。利用荷兰 NUTS 3 层面 1996—2002 年的数据，研究发现雅各布斯外部性促进就业增长，而无关多样性抑制失业增长。生产率增长可以由包括投资和研发支出在内的传统决定因素解释。最后讨论了对区域政策的启示。</p>
+<p>关键词：多样性；增长；雅各布斯外部性；集聚经济；溢出；熵</p>
+<h2 id="sec-2">1. 引言</h2>
+<p>多样性与经济发展之间的关系一直是经济学中一个被忽视的研究领域。长期以来，经济理论主要集中于用投入增长与效率改进的组合来解释经济增长（Solow, 1957）。经济发展背后的定性特征，例如部门多样性或技术多样性，则很少得到讨论。</p>
+<p>可以区分多样性与经济发展之间的三类关系。第一种进路聚焦于多样性、溢出与增长，这已成为所谓新增长理论的核心主题。已有观点认为，除了同一部门内企业之间发生的溢出之外，部门之间也会发生溢出。按照这一论点，一个经济体中当前存在的多样性可以成为经济增长的额外来源（Jacobs, 1969；Glaeser et al., 1992；Van Oort, 2004）。这意味着，不仅投入存量会影响增长，投入在定性意义上的具体构成也会影响增长。并且，由于溢出受地理边界约束，区域增长差异应当与区域层面经济体构成的定性差异联系起来。只有某些部门具有互补性，它们在同一个经济体中的共同存在会带来额外增长。专业化于特定互补部门组合的区域，将比专业化于彼此不互补部门的区域经历更高的增长率。</p>
+<p>第二种将多样性与区域经济发展（更具体地说，与失业）联系起来的方式，是把多样性视为一种保护区域免受外部需求冲击的投资组合策略（Attaran, 1986；Haug, 2004）。在这种语境下，人们也谈论区域多样化，这类似于企业多样化作为一种风险分散策略。区域经济较高的部门多样性意味着，其中任一部门遭受需求负向冲击时，只会对增长和就业产生轻微的负面影响。相反，专业化于单一部门或一组需求相关部门的区域，则面临需求冲击导致增长严重放缓和失业率上升的风险。</p>
+<p>最后，第三种多样性与经济发展的关系涉及多样性对经济系统的长期影响。Pasinetti（1993）主张，如果一个经济体不随时间增加部门多样性，它就会遭遇结构性失业，并最终停滞。按照这种观点，一个经济体需要发展新部门，以吸收原有部门中变得冗余的劳动力。这种劳动力之所以变得冗余，是因为原有部门中生产率提高与需求饱和共同作用，而这两者构成了每个部门产品生命周期动态的特征。这些支撑长期增长的过程也具有地理含义：新部门通常在城市地区出现，而较老的部门在农村地区更为占主导。这意味着，劳动力主要在农村地区变得冗余，而新就业机会主要在城市地区被创造出来。这种不平衡通过从农村到城市的劳动力迁移，以及反方向的企业迁移得到抵消。不过，下文主要聚焦于前两种进路，因为数据只覆盖较短时期（七年），而检验 Pasinetti 的论点需要更长的时间序列。</p>
+<p>另一个与多样性和区域经济增长密切相关但分析上不同的问题是多样性与城市化之间的关系。人们普遍认为，多样性与城市化程度正相关，原因在于产品和部门的多样性只有依靠足够的本地需求才能维持，这既包括中间投入品需求，也包括最终产品需求。由于城市化与多样性正相关，而多样性与经济增长正相关，城市化通常会对经济增长产生正向影响。然而，无论在理论上还是经验上，都有必要区分作为经济增长来源的城市化与作为经济增长来源的多样性本身（即在控制城市化之后）。</p>
+<p>本文从多样性概念出发探讨区域经济发展问题，不会对区域增长理论作全面综述。相反，本文将聚焦于那些对多样性在经济增长中作用有所论述的理论。按照上文区分的两种进路，本文将分别讨论溢出理论（包括新增长理论和集聚经济学，见第二节）以及投资组合理论与区域多样化（见第三节）。随后将讨论数据与测度问题（第四节），并对荷兰各区域的就业增长、生产率增长和失业增长进行经验分析（第五节）。最后以结论性评述和政策反思收尾。<sup class="fn-ref"><a id="fnref-1" href="#fn-1">1</a></sup></p>
+<h2 id="sec-3">2. 集聚经济学</h2>
+<p>集聚经济学的核心思想认为，经济活动的集聚之所以发生，是因为企业从彼此邻近的区位中获得某种形式的收益。集聚经济的一个宽泛定义是：它指的是某家企业与一家或多家其他企业位于同一地点所能获得的节约。人们区分了四种集聚经济来源：</p>
+<p>(1) 内部规模报酬递增。这可能发生在单个企业内部，原因是企业通过服务大市场实现了生产成本效率（Krugman, 1991）。除了单个大企业在空间中的存在意味着要素就业在本地高度集中之外，这一概念本身并没有内在的空间属性。</p>
+<p>(2) 同一部门内所有本地企业可获得的外部经济：地方化经济。</p>
+<p>(3a) 无论属于哪个部门，所有本地企业都可获得、源于城市规模和密度的外部经济：城市化经济。</p>
+<p>(3b) 所有本地企业都可获得、源于部门多样性的外部经济：雅各布斯外部性（Jacobs, 1969）。</p>
+<p>下文讨论仅局限于外部经济。地方化经济（2）通常采取所谓马歇尔（技术）外部性的形式，即假定某一城市中某一部门的劳动生产率会随着该部门总就业的增加而提高。马歇尔外部性来自三个来源：劳动力市场池、专业化供应商的形成，以及知识溢出的出现（Feser, 2002；Henderson, 2003）。</p>
+<p>城市化经济（3a）反映的是，由于集聚区或整个城市的大规模运营带来节约，企业获得的外部经济，这种经济与产业结构无关。人口较多的地点也更可能拥有大学、产业研究实验室、行业协会和其他知识生产组织。正是这些组织（不仅具有经济性质，也具有社会、政治和文化性质）的密集存在，支撑着知识的产生与吸收，激励创新行为，并促成区域间不同的增长率。城市化地点多样化的产业结构还改善了跨行业互动、复制、修改和重组想法、实践与技术的机会，从而产生雅各布斯外部性（3b）。重要创新源于对不同行业中已有知识的重组。不同行业企业之间的地理邻近使这种重组更可能发生，尤其是当这些企业还在相似制度条件下运营时。在空间上彼此邻近的异质行业中，企业的功能专业化被认为能够产生空间相互依赖，并为该特定地点的每个人带来收益（以及拥堵等成本）（Quigly, 1998）。因此，多样性本身可能成为知识溢出和创新的额外来源。</p>
+<p>鉴于溢出存在不同的潜在来源，一个重要经验问题是：这些溢出主要是当一个区域专业化于少数部门时发生（地方化经济），还是当一个区域多样化进入大量部门时发生（雅各布斯外部性），抑或主要与城市规模和密度本身相关（城市化经济）。原则上，三类集聚经济都可能由溢出产生，因为企业可以从同行业企业学习（地方化经济），从其他行业企业学习（雅各布斯外部性），也可以从企业以外的行动者集中——包括消费者、大学和政府——中学习（城市化经济）。如果聚焦于区域增长究竟更多受益于地方化经济还是雅各布斯外部性，那么问题就变成构成问题。由于溢出量在同一部门内部以及每对部门之间各不相同，关键问题是区域经济中什么样的部门构成能够产生最多溢出。</p>
+<p>不同溢出来源的区分对理论化具有重要含义，因为不同类型的溢出预期会导致性质不同的收益。地方化经济预期会促进渐进式创新和工艺创新，因为溢出来自生产相似产品的相似企业。因此，地方化经济的影响预计主要传导为生产率提高。相比之下，雅各布斯外部性预期尤其会促进激进式创新和产品创新，因为来自不同部门的知识和技术被重组，从而产生全新的产品或技术（参见熊彼特的“新组合”概念）。而且，由于激进式创新和产品创新会创造新市场和新就业，而不是带来生产率提高，它们的影响可能与地方化经济引起的渐进式创新和工艺创新非常不同。这些创新类型上的质性差异也被演化贸易理论和演化增长理论所吸收（Vernon, 1966；Saviotti and Pyka, 2004）。</p>
+<p>鉴于不同溢出效应对创新和增长可能产生不同影响，经验研究设计在选择变量时应保持谨慎。当分析集聚经济对生产率增长的影响时，可以预期地方化经济很重要；而雅各布斯外部性则预期对解释就业增长差异很重要。因此，地方化经济和雅各布斯外部性都被预期会促进区域经济发展，但方式不同。这使作者提出以下假说：</p>
+<ul><li>假说 1：雅各布斯外部性与就业增长正相关。</li><li>假说 2：地方化经济与生产率增长正相关。</li></ul>
+<h2 id="sec-4">3. 相关多样性与无关多样性</h2>
+<p>第二种将多样性与经济增长联系起来的理论涉及投资组合理论，这是企业经济学中的一个概念（Montgomery, 1994）。投资组合理论通常应用于一组资产的估值，或应用于产品多样化对企业利润率和增长的影响。无论应用于何种语境，投资组合概念的核心都是：多样性降低风险。把赌注分散在多匹马上，可以降低巨额损失的风险（尽管这也会降低高利润的概率）。</p>
+<p>投资组合降低风险的程度，取决于投资组合中各要素所对应经济结果之间的相关性。例如，一家企业把销售分散到 20 种需求相关的不同产品（比如希腊的 20 个不同度假目的地），并不会显著降低破产风险，因为需求突然下降会同时打击全部 20 种产品。相反，一家企业如果只分散到 10 种需求不相关的不同产品，则能更有效地降低风险，因为一种产品需求下降很可能由另一种产品需求上升所抵消。</p>
+<p>区域经济的部门构成可以采用类似于企业产品组合多样化的方式来考察。区域多样性可以被视为一种保护区域收入免受突然的部门特定需求冲击（也称为只冲击一个或少数部门的非对称冲击，例如石油价格冲击、贸易战、激进式创新）的投资组合策略。这会尤其保护劳动力市场，从而防止黏性失业出现。即使区域间劳动力流动性很高、能够阻止失业发生，非对称冲击也会因集聚经济和税基恶化而降低经济增长（Krugman, 1993）。按照这一推理，区域层面的产业多样性将降低区域失业并促进区域经济增长，而专业化则会增加失业和增长放缓的风险。</p>
+<p>一个核心问题是，相关多样化还是无关多样化更有利于稳定和增长。可以预期，相关产业的需求冲击更经常相关（不过同样并非必然如此）。因此，从投资组合策略的角度看，把风险分散到无关部门更可取。然而，还应考虑相关多样化可能带来的收益。类似于企业层面的范围经济，可以预期区域内部的知识溢出主要发生在相关产业之间，而只会在有限程度上发生在无关产业之间。按照集聚理论，部门相关多样性较高的区域，其雅各布斯外部性预期高于部门无关多样性较高的区域。</p>
+<p>因此，相关部门多样性与无关部门多样性的效应预期不同。无关多样性能够最好地保护区域免受外部非对称需求冲击，从而防止失业上升。相比之下，某个部门内部的相关多样性预期有利于形成知识溢出形式的雅各布斯外部性，从而促进增长和就业（如假说 1 所述）。这引出以下附加假说：</p>
+<ul><li>假说 3：无关多样性与区域失业增长负相关。</li></ul>
+<h2 id="sec-5">4. 荷兰区域增长的假设检验</h2>
+<p>数据收集于 NUTS 3 层面。选择 NUTS 3 作为空间分析单位，是出于处理劳动力市场区域的考虑；在集聚研究中，劳动力市场区域被认为是最相关的分析单位。在荷兰，NUTS 3 层面通常与空间劳动力市场相对应。Bongaerts et al.（2004）最近关于荷兰功能区域的一项研究证实，NUTS 3 分类的功能一致性在统计上确实不逊于通过经验计算得到的分类。</p>
+<h3>因变量</h3>
+<ul><li>就业增长（1996—2002）：按全职等效雇员人数计算的百分比增长（1996—2002），使用荷兰统计局（CBS）数据，包含除农业以外的所有经济活动。</li><li>生产率增长（1996—2001）：按百分比增长计算（1996—2001），数据由格罗宁根大学提供（Broersma and Oosterhaven, 2004）。</li><li>失业增长（1996—2002）：按百分比增长计算（1996—2002），使用荷兰统计局（CBS）数据。</li><li>非活动率增长（1996—2002）：按百分比增长计算（1996—2002），使用荷兰统计局（CBS）数据。下文将非活动率增长作为失业增长的替代指标。非活动数据既包括失业人数，也包括身体残疾劳动者人数（后者常被视为失业的一种隐性形式；Broersma and Van Dijk, 2002）。</li></ul>
+<h3>自变量</h3>
+<p>下文将因变量表示为自变量初始条件的函数，部分变量除外。由于并非所有年份的数据都可获得，这一处理是必要的。由于部分变量的分布不服从正态分布（由偏度检验或 Kolmogorov–Smirnov 检验显示），这些变量进行了对数变换。部分变量还进行了异常值修正。<sup class="fn-ref"><a id="fnref-2" href="#fn-2">2</a></sup> 下文使用所有变量的标准化得分（均值为零、标准差为 1 的 z 值），以评估各自变量的相对影响。经过修正和变换后，这些变量均呈正态分布。</p>
+<ul><li>无关多样性（1996）。</li><li>相关多样性（1996）。</li></ul>
+<p>如上所述，相关多样性概念认为某些部门比其他部门更相关，并会产生相对更多的雅各布斯外部性。经验考察相关多样性或无关多样性的影响并非易事，而多样化和部门间溢出的精细方法论相对稀缺（Jaffe, 1986；Teece et al., 1994；Verspagen, 1997；Breschi et al., 2003）。</p>
+<p>一种已在企业层面（Jacquemin and Berry, 1979）和区域层面（Wasylenko and Erickson, 1978；Kort, 1981；Attaran, 1986）应用于相关与无关多样化语境的方法论，涉及熵测度。熵测度的主要优势——也是它在多样化语境中被使用的原因——在于熵可以在每个部门位数层面进行分解。熵的可分解性质意味着，多个位数层面的多样性可以同时进入回归分析，而不必然导致共线性（Theil, 1972；Jacquemin and Berry, 1979；Attaran, 1986）。下文使用就业数据计算熵，这些数据可从 LISA 数据库获得荷兰五位数层面的数据（Van Oort, 2004）。每个区域的无关多样性由两位数分布的熵表示；相关多样性由每个两位数大类内部五位数层面熵的加权和表示。</p>
+<p>形式上，设所有五位数部门 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi></mrow><annotation encoding="application/x-tex">i</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6595em;"></span><span class="mord mathnormal">i</span></span></span></span> 完全归属于某个两位数部门 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mi>g</mi></msub></mrow><annotation encoding="application/x-tex">S_g</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.9694em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0576em;">S</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0576em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0359em;">g</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span>，其中 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mo>=</mo><mn>1</mn><mo separator="true">,</mo><mo>…</mo><mo separator="true">,</mo><mi>G</mi></mrow><annotation encoding="application/x-tex">g=1,\ldots,G</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">g</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord">1</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner">…</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">G</span></span></span></span>。将五位数份额 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">p_i</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal">p</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> 加总，即可得到两位数份额 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mi>g</mi></msub></mrow><annotation encoding="application/x-tex">P_g</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.9694em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0359em;">g</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span>：</p>
+<div class="math-display"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mtable width="100%"><mtr><mtd width="50%"></mtd><mtd><mrow><msub><mi>P</mi><mi>g</mi></msub><mo>=</mo><munder><mo>∑</mo><mrow><mi>i</mi><mo>∈</mo><msub><mi>S</mi><mi>g</mi></msub></mrow></munder><msub><mi>p</mi><mi>i</mi></msub></mrow></mtd><mtd width="50%"></mtd><mtd><mtext>(1)</mtext></mtd></mtr></mtable><annotation encoding="application/x-tex">P_g = \sum_{i\in S_g} p_i \tag{1}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.9694em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0359em;">g</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.5417em;vertical-align:-1.4917em;"></span><span class="mop op-limits"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.05em;"><span style="top:-1.8557em;margin-left:0em;"><span class="pstrut" style="height:3.05em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">i</span><span class="mrel mtight">∈</span><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0576em;">S</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1645em;"><span style="top:-2.357em;margin-left:-0.0576em;margin-right:0.0714em;"><span class="pstrut" style="height:2.5em;"></span><span class="sizing reset-size3 size1 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0359em;">g</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2819em;"><span></span></span></span></span></span></span></span></span></span><span style="top:-3.05em;"><span class="pstrut" style="height:3.05em;"></span><span><span class="mop op-symbol large-op">∑</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.4917em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">p</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span><span class="tag"><span class="strut" style="height:2.5417em;vertical-align:-1.4917em;"></span><span class="mord text"><span class="mord">(</span><span class="mord"><span class="mord">1</span></span><span class="mord">)</span></span></span></span></span></span></div>
+<p>两位数层面的熵，即无关多样性（<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mi>V</mi></mrow><annotation encoding="application/x-tex">UV</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">U</span><span class="mord mathnormal" style="margin-right:0.2222em;">V</span></span></span></span>），由下式给出：</p>
+<div class="math-display"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mtable width="100%"><mtr><mtd width="50%"></mtd><mtd><mrow><mi>U</mi><mi>V</mi><mo>=</mo><munderover><mo>∑</mo><mrow><mi>g</mi><mo>=</mo><mn>1</mn></mrow><mi>G</mi></munderover><msub><mi>P</mi><mi>g</mi></msub><msub><mrow><mi>log</mi><mo>⁡</mo></mrow><mn>2</mn></msub><mrow><mo fence="true">(</mo><mfrac><mn>1</mn><msub><mi>P</mi><mi>g</mi></msub></mfrac><mo fence="true">)</mo></mrow></mrow></mtd><mtd width="50%"></mtd><mtd><mtext>(2)</mtext></mtd></mtr></mtable><annotation encoding="application/x-tex">UV = \sum_{g=1}^{G} P_g \log_2\left(\frac{1}{P_g}\right) \tag{2}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">U</span><span class="mord mathnormal" style="margin-right:0.2222em;">V</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:3.2316em;vertical-align:-1.4032em;"></span><span class="mop op-limits"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.8283em;"><span style="top:-1.8829em;margin-left:0em;"><span class="pstrut" style="height:3.05em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0359em;">g</span><span class="mrel mtight">=</span><span class="mord mtight">1</span></span></span></span><span style="top:-3.05em;"><span class="pstrut" style="height:3.05em;"></span><span><span class="mop op-symbol large-op">∑</span></span></span><span style="top:-4.3em;margin-left:0em;"><span class="pstrut" style="height:3.05em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">G</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.4032em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0359em;">g</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop"><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.207em;"><span style="top:-2.4559em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2441em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;"><span class="delimsizing size3">(</span></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0359em;">g</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.9721em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mclose delimcenter" style="top:0em;"><span class="delimsizing size3">)</span></span></span></span><span class="tag"><span class="strut" style="height:3.2316em;vertical-align:-1.4032em;"></span><span class="mord text"><span class="mord">(</span><span class="mord"><span class="mord">2</span></span><span class="mord">)</span></span></span></span></span></span></div>
+<p>相关多样性（<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mi>V</mi></mrow><annotation encoding="application/x-tex">RV</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="mord mathnormal" style="margin-right:0.2222em;">V</span></span></span></span>）是每个两位数部门内部熵的加权和，由下式给出：</p>
+<div class="math-display"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mtable width="100%"><mtr><mtd width="50%"></mtd><mtd><mrow><mi>R</mi><mi>V</mi><mo>=</mo><munderover><mo>∑</mo><mrow><mi>g</mi><mo>=</mo><mn>1</mn></mrow><mi>G</mi></munderover><msub><mi>P</mi><mi>g</mi></msub><msub><mi>H</mi><mi>g</mi></msub></mrow></mtd><mtd width="50%"></mtd><mtd><mtext>(3)</mtext></mtd></mtr></mtable><annotation encoding="application/x-tex">RV = \sum_{g=1}^{G} P_g H_g \tag{3}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="mord mathnormal" style="margin-right:0.2222em;">V</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:3.2316em;vertical-align:-1.4032em;"></span><span class="mop op-limits"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.8283em;"><span style="top:-1.8829em;margin-left:0em;"><span class="pstrut" style="height:3.05em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0359em;">g</span><span class="mrel mtight">=</span><span class="mord mtight">1</span></span></span></span><span style="top:-3.05em;"><span class="pstrut" style="height:3.05em;"></span><span><span class="mop op-symbol large-op">∑</span></span></span><span style="top:-4.3em;margin-left:0em;"><span class="pstrut" style="height:3.05em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">G</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.4032em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0359em;">g</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0813em;">H</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0813em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0359em;">g</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span><span class="tag"><span class="strut" style="height:3.2316em;vertical-align:-1.4032em;"></span><span class="mord text"><span class="mord">(</span><span class="mord"><span class="mord">3</span></span><span class="mord">)</span></span></span></span></span></span></div>
+<p>其中：</p>
+<div class="math-display"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mtable width="100%"><mtr><mtd width="50%"></mtd><mtd><mrow><msub><mi>H</mi><mi>g</mi></msub><mo>=</mo><munder><mo>∑</mo><mrow><mi>i</mi><mo>∈</mo><msub><mi>S</mi><mi>g</mi></msub></mrow></munder><mfrac><msub><mi>p</mi><mi>i</mi></msub><msub><mi>P</mi><mi>g</mi></msub></mfrac><msub><mrow><mi>log</mi><mo>⁡</mo></mrow><mn>2</mn></msub><mrow><mo fence="true">(</mo><mfrac><mn>1</mn><mrow><msub><mi>p</mi><mi>i</mi></msub><mi mathvariant="normal">/</mi><msub><mi>P</mi><mi>g</mi></msub></mrow></mfrac><mo fence="true">)</mo></mrow></mrow></mtd><mtd width="50%"></mtd><mtd><mtext>(4)</mtext></mtd></mtr></mtable><annotation encoding="application/x-tex">H_g = \sum_{i\in S_g} \frac{p_i}{P_g} \log_2\left(\frac{1}{p_i/P_g}\right) \tag{4}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.9694em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0813em;">H</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0813em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0359em;">g</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.9417em;vertical-align:-1.4917em;"></span><span class="mop op-limits"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.05em;"><span style="top:-1.8557em;margin-left:0em;"><span class="pstrut" style="height:3.05em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">i</span><span class="mrel mtight">∈</span><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0576em;">S</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1645em;"><span style="top:-2.357em;margin-left:-0.0576em;margin-right:0.0714em;"><span class="pstrut" style="height:2.5em;"></span><span class="sizing reset-size3 size1 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0359em;">g</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2819em;"><span></span></span></span></span></span></span></span></span></span><span style="top:-3.05em;"><span class="pstrut" style="height:3.05em;"></span><span><span class="mop op-symbol large-op">∑</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.4917em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.1076em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0359em;">g</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal">p</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.9721em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop"><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.207em;"><span style="top:-2.4559em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2441em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;"><span class="delimsizing size3">(</span></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal">p</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord">/</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0359em;">g</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.9721em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mclose delimcenter" style="top:0em;"><span class="delimsizing size3">)</span></span></span></span><span class="tag"><span class="strut" style="height:2.9417em;vertical-align:-1.4917em;"></span><span class="mord text"><span class="mord">(</span><span class="mord"><span class="mord">4</span></span><span class="mord">)</span></span></span></span></span></span></div>
+<p>正如 Theil（1972, pp. 20–22）首先解释、随后 Jacquemin and Berry（1979）和 Attaran（1986）所阐述的，熵测度的可分解性质意味着：五位数熵等于两位数熵（无关多样性）与每个两位数大类内部五位数熵的加权和（相关多样性）之和。</p>
+<p>如上所述，本文作者认为相关多样性是雅各布斯外部性的指示指标，因为它衡量的是每个两位数大类内部的多样性。可以预期，由多样性产生的经济效应在子部门之间尤其强，因为知识主要在销售相关产品的企业之间溢出。相比之下，无关多样性衡量的是一个区域在多大程度上多样化进入非常不同的活动类型。这种多样性预期有助于避免失业。</p>
+<p>图 1 给出的相关多样性与无关多样性地图呈现出两种非常不同的区域格局。从地图中可以清楚看到，高聚合层面上的多样性与低聚合层面上的多样性几乎没有相似之处，这强烈表明部门聚合层次的选择并非无关紧要。相关多样性与无关多样性之间缺乏正相关（相关系数为 −0.046），进一步支持了这一事实。</p>
+<figure>
+  <img src="figure-1.png" alt="图 1：四个主要自变量的地图（论文原图）">
+  <figcaption>图 1　四个主要自变量的地图</figcaption>
+</figure>
+<ul><li>Los 指数（1996）。 地方化经济与某一特定部门在区域中的集中相关。通常，这类经济由专业化指标来刻画（Glaeser et al., 1992；Van Oort, 2004；Van Stel and Nieuwenhuijsen, 2004）。<sup class="fn-ref"><a id="fnref-3" href="#fn-3">3</a></sup> Los 指数（Los, 2000）通过利用投入—产出表计算两个部门投入组合的相似性，来刻画产业部门之间的技术相关性。由于投入组合反映生产技术，两个部门投入组合的高度相似意味着两者之间“技术距离”较小，溢出量较高。相反，投入组合差异很大的两个产业在技术上距离较远，因此几乎不会从彼此溢出中受益。同一部门内部的技术相似性按定义等于 1，因为同一部门内的工作被认为产生最高数量的溢出（这是地方化经济概念的基础）。本文认为，该指数比专业化指标更适合作为地方化经济的代理变量，因为：（1）它同时考虑了单一产业以及技术上相关产业在区域中的集中；（2）它不是相对专业化指标，而是基于特定部门在区域中的绝对集中。</li></ul>
+<p>基于国家投入—产出数据的技术相似性数据由格罗宁根大学的 Bart Los 提供（Los, 2000）。本文作者选择只将该测度应用于工业部门和知识密集型服务部门，因为已知知识溢出概念在这些部门中最强（若纳入所有其他服务业，会大幅降低 Los 指数的方差）。数据由一个相似性值矩阵构成，该矩阵给出每对部门的相似性值，取值范围从 0（没有共同投入）到 1（所有投入都相同）。对于一个区域 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span></span></span></span>，将每对部门的就业岗位数相乘，再乘以两个部门之间对应的相似性值。对所有部门对重复这一计算。最后将成对乘积之和除以最大可能值（即所有部门之间完全相似时得到的值）。设 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>s</mi><mrow><mi>i</mi><mi>k</mi></mrow></msub></mrow><annotation encoding="application/x-tex">s_{ik}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">s</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0315em;">ik</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> 和 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>s</mi><mrow><mi>j</mi><mi>k</mi></mrow></msub></mrow><annotation encoding="application/x-tex">s_{jk}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7167em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal">s</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0572em;">j</span><span class="mord mathnormal mtight" style="margin-right:0.0315em;">k</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span> 分别为部门 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi></mrow><annotation encoding="application/x-tex">i</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6595em;"></span><span class="mord mathnormal">i</span></span></span></span> 和部门 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi></mrow><annotation encoding="application/x-tex">j</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.854em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0572em;">j</span></span></span></span> 的就业岗位数，<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub></mrow><annotation encoding="application/x-tex">a_{ij}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7167em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal">a</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0572em;">ij</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span> 为部门 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi></mrow><annotation encoding="application/x-tex">i</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6595em;"></span><span class="mord mathnormal">i</span></span></span></span> 与部门 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi></mrow><annotation encoding="application/x-tex">j</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.854em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0572em;">j</span></span></span></span> 之间的技术相似性值，则 Los 指数按下式计算：</p>
+<div class="math-display"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mtable width="100%"><mtr><mtd width="50%"></mtd><mtd><mrow><mi>L</mi><mi>o</mi><msub><mi>s</mi><mi>k</mi></msub><mo>=</mo><mfrac><mrow><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><mrow><mo fence="true">(</mo><msub><mi>s</mi><mrow><mi>i</mi><mi>k</mi></mrow></msub><mo>⋅</mo><msub><mi>s</mi><mrow><mi>j</mi><mi>k</mi></mrow></msub><mo>⋅</mo><msub><mi>a</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo fence="true">)</mo></mrow></mrow><mrow><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><mrow><mo fence="true">(</mo><msub><mi>s</mi><mrow><mi>i</mi><mi>k</mi></mrow></msub><mo>⋅</mo><msub><mi>s</mi><mrow><mi>j</mi><mi>k</mi></mrow></msub><mo fence="true">)</mo></mrow></mrow></mfrac></mrow></mtd><mtd width="50%"></mtd><mtd><mtext>(5)</mtext></mtd></mtr></mtable><annotation encoding="application/x-tex">Los_k = \frac{\sum_{i=1}^{n}\sum_{j=1}^{n}\left(s_{ik}\cdot s_{jk}\cdot a_{ij}\right)}{\sum_{i=1}^{n}\sum_{j=1}^{n}\left(s_{ik}\cdot s_{jk}\right)} \tag{5}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord mathnormal">L</span><span class="mord mathnormal">o</span><span class="mord"><span class="mord mathnormal">s</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0315em;">k</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.7602em;vertical-align:-1.1301em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.6301em;"><span style="top:-2.3057em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mop"><span class="mop op-symbol small-op" style="position:relative;top:0em;">∑</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8043em;"><span style="top:-2.4003em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">i</span><span class="mrel mtight">=</span><span class="mord mtight">1</span></span></span></span><span style="top:-3.2029em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">n</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2997em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop"><span class="mop op-symbol small-op" style="position:relative;top:0em;">∑</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8043em;"><span style="top:-2.4003em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0572em;">j</span><span class="mrel mtight">=</span><span class="mord mtight">1</span></span></span></span><span style="top:-3.2029em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">n</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.4358em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;">(</span><span class="mord"><span class="mord mathnormal">s</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0315em;">ik</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord"><span class="mord mathnormal">s</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0572em;">j</span><span class="mord mathnormal mtight" style="margin-right:0.0315em;">k</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mclose delimcenter" style="top:0em;">)</span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.8258em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mop"><span class="mop op-symbol small-op" style="position:relative;top:0em;">∑</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8043em;"><span style="top:-2.4003em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">i</span><span class="mrel mtight">=</span><span class="mord mtight">1</span></span></span></span><span style="top:-3.2029em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">n</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2997em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop"><span class="mop op-symbol small-op" style="position:relative;top:0em;">∑</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8043em;"><span style="top:-2.4003em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0572em;">j</span><span class="mrel mtight">=</span><span class="mord mtight">1</span></span></span></span><span style="top:-3.2029em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">n</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.4358em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;">(</span><span class="mord"><span class="mord mathnormal">s</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0315em;">ik</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord"><span class="mord mathnormal">s</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0572em;">j</span><span class="mord mathnormal mtight" style="margin-right:0.0315em;">k</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord"><span class="mord mathnormal">a</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0572em;">ij</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mclose delimcenter" style="top:0em;">)</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.1301em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span><span class="tag"><span class="strut" style="height:2.7602em;vertical-align:-1.1301em;"></span><span class="mord text"><span class="mord">(</span><span class="mord"><span class="mord">5</span></span><span class="mord">)</span></span></span></span></span></span></div>
+<p>该指数的取值范围从最小值 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi mathvariant="normal">/</mi><mi>n</mi></mrow><annotation encoding="application/x-tex">1/n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1/</span><span class="mord mathnormal">n</span></span></span></span> 到最大值 1。注意，由于同一部门内部的技术相似性按定义等于 1（相似性矩阵的对角线），完全专业化于一个部门的区域总是获得最大可能值。在其他所有情况下，Los 指数都介于最小值和最大值之间（图 1）。取值 1 表明存在一个理想类型的产业集群，它或者由单一产业构成，或者由一组技术上等价的产业构成；此时区域中的地方化经济数量达到完全最大化。还需注意，该指数并不衡量相关多样性，因为它的值会随单一产业专业化程度提高而上升。</p>
+<ul><li>人口密度（对数）（1996）。 人口密度被用作城市化经济的近似指示指标，这种经济源于经济活动本身的高度集中，而与经济活动构成无关（图 1）。</li></ul>
+<h3>控制变量</h3>
+<p>参照 Glaeser et al.（1992）、Van Oort（2004）和 Broersma and Oosterhaven（2004），本文引入了可能共同决定区域就业、生产率和失业增长的控制变量。这些变量包括：平均工资水平、每个全职等效（fte）的投资水平、资本—劳动比增长、每个 fte 的研发支出、商业区面积增长、住房增长、区域企业间竞争水平（以平均企业规模衡量）、人力资本水平（以劳动适龄人口的受教育程度衡量），以及传统制造业部门的专业化水平。关于各变量的完整说明，参见 Frenken et al.（2004）。</p>
+<h2 id="sec-6">5. 结果</h2>
+<p>本节从理论基础上的基准模型开始，纳入最相关的变量，即与不同类型集聚经济相关的指标：无关多样性（检验投资组合效应）、相关多样性（检验雅各布斯外部性）、Los 指数（检验地方化经济）和人口密度（控制纯城市化经济）。纳入所有这些变量，可以评估不同潜在集聚经济来源的相对效应（这四个变量之间的相关系数均低于 0.5）。</p>
+<p>作为主要控制变量，本文选择纳入投资和研发两个变量。此外，在处理生产率增长和失业时，还纳入了资本—劳动比增长作为控制变量。无论从理论（Solow, 1957）还是经验（Broersma and Oosterhaven, 2004；Kim, 1997）来看，都有理由假定生产率增长对该比率非常敏感，因为它提高了每名工人的资本量。就失业而言，资本与劳动比上升可能表明存在节约劳动的技术变迁，从而可能提高失业率。最后，在解释失业增长的基准模型中还纳入了工资变量，因为在其他条件不变时，相对工资水平较高的区域预期会经历更高的失业。所有其他变量都以逐一加入基准模型的方式检验，以评估模型设定是否改善。若确有改善，这些变量会显示在结果中。</p>
+<p>异方差性的 Breusch–Pagan 检验显示，表 1—表 3 中的所有模型设定均为同方差。所有估计中都不存在异方差问题，这一事实表明，在 40 个区域的观测中，不同区域类别（regimes）之间不存在结构性的误差项差异。</p>
+<h3>就业增长结果</h3>
+<p>表 1 给出以就业增长为因变量的结果。模型 1 设定普通最小二乘（OLS）基准模型。从结果可以得出结论，主要假说得到确认：作为雅各布斯外部性指示指标的相关多样性，确实与就业增长显著正相关。由于使用了 z 值，结果还表明相关多样性对就业增长的贡献最大。此外，投资作为控制变量具有预期符号。有趣的是，人口密度对就业增长没有显著影响，这表明促进就业创造的不是城市化本身，而是相关多样性。换句话说，城市并不会“自动”创造就业。相反，是相关多样性在推动就业创造，而相关多样性往往（但并非必然）在城市中最高。模型 1a 和 1b 通过将 1996—2002 年的就业增长替换为不同时期（1997—2002 年和 1996—2001 年）的同一变量，检验了模型 1 的稳健性。结果表明，模型 1 具有稳健性：相同的变量在模型 1a 和 1b 中显著（且符号相同）。</p>
+<p>使用模型 1，将其他所有变量逐一加入。除了平均工资水平（模型 2）、商业区面积增长（模型 3）和住房增长（模型 4）之外，这些变量均未与就业增长显著相关。在将工资水平加入模型设定后（模型 2），投资不再显著。模型 2 表明，就业在高工资地区被创造出来。这与传统预期相矛盾，传统预期认为低工资水平吸引投资，并由此促进就业增长。这一结果可能反映了高工资地区更高的人力资本水平（尽管在将当前人力资本变量加入基准模型时，该变量并不显著）。高工资也可能成为迁移的触发因素，并由此提高就业／劳动力供给（参见 Broersma and Van Dijk, 2002）。这类似于新经济地理学模型中解释集聚的核心机制。注意，纳入工资变量后，人口密度变得显著且为负（可能是由于工资与人口密度之间 0.428 的相关系数）。模型 3 和模型 4 合理地表明，商业场地或住房建设更频繁的区域，就业增长率更高。<sup class="fn-ref"><a id="fnref-4" href="#fn-4">4</a></sup> 相关多样性的显著性和符号在所有就业增长模型设定中都保持稳健。</p>
+<p>本文还检验了就业增长是否存在空间自相关，即快速增长（缓慢增长）区域是否与快速增长（缓慢增长）区域相邻。这是通过计算所有模型中误差项和因变量空间滞后的拉格朗日乘子完成的。使用 Spacestat 估计软件（Anselin, 1988）进行的探索性空间分析显示，40 个 NUTS 3 区域之间简单的邻接连续性矩阵最能捕捉区域得分之间的虚假空间依赖。<sup class="fn-ref"><a id="fnref-5" href="#fn-5">5</a></sup> 这种依赖是虚假的，因为从空间统计角度看，NUTS 3 层面被证明是一个稳健的测度层面：区域指标之间的变异没有显著部分可以归因于空间相关。在表 1 给出的七个就业增长模型中，有六个的拉格朗日乘子检验统计量确实没有显示模型存在空间滞后或空间误差设定的显著迹象（所有 p 值都远高于 0.10），这意味着模型结构和模型拟合不会因加入空间误差或空间滞后设定而改善。<sup class="fn-ref"><a id="fnref-6" href="#fn-6">6</a></sup></p>
+<p>最后，空间依赖也可能出现在模型的自变量中。因此，使用自变量的窗口平均值（WA）重复了模型 1 的设定。WA 值是一个 NUTS 3 区域及其所有邻接区域值的平均值。<sup class="fn-ref"><a id="fnref-7" href="#fn-7">7</a></sup> 在使用 WA 变量的设定中，自变量在超区域层面测度，从而考虑了邻近区域对某区域增长的影响（例如需求效应、挤出或溢出）。从纳入 WA 变量的模型 5 可以得出结论：只有相关多样性对就业增长产生正向影响，而 Los 指数现在（出乎意料地）具有显著负效应。相关多样性稳健的正系数强化了如下结论：正如假说所预期，相关多样性是就业增长的主要驱动力。</p>
+<figure>
+  <div class="data-block table-scroll">
+    <p class="block-caption">表 1　因变量：就业增长</p>
+    <table class="regression-table wide">
+      <thead>
+        <tr>
+          <th></th>
+          <th>(1) OLS</th>
+          <th>(1a) OLS, 1996—2001</th>
+          <th>(1b) OLS, 1997—2002</th>
+          <th>(2) OLS</th>
+          <th>(3) OLS</th>
+          <th>(4) OLS</th>
+          <th>(5) OLS (WA)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><th>常数项</th><td>0.104 (0.751)</td><td>0.097 (0.692)</td><td>0.096 (0.666)</td><td>0.122 (1.080)</td><td>0.088 (0.665)</td><td>0.104 (0.871)</td><td>0.101 (0.657)</td></tr>
+        <tr><th>无关多样性</th><td>−0.045 (−0.281)</td><td>−0.036 (−0.226)</td><td>−0.113 (−0.686)</td><td>−0.091 (−0.696)</td><td>−0.079 (−0.516)</td><td>0.134 (0.916)</td><td>0.126 (0.622)</td></tr>
+        <tr><th>相关多样性</th><td>0.638*** (3.914)</td><td>0.565*** (3.443)</td><td>0.579*** (3.429)</td><td>0.461*** (3.321)</td><td>0.546*** (3.367)</td><td>0.519*** (3.589)</td><td>0.513** (2.598)</td></tr>
+        <tr><th>Los 指数</th><td>−0.124 (−0.738)</td><td>−0.213 (−1.261)</td><td>−0.143 (−0.824)</td><td>0.029 (0.203)</td><td>−0.163 (−1.010)</td><td>−0.043 (−0.297)</td><td>−0.507*** (−2.882)</td></tr>
+        <tr><th>人口密度（对数）</th><td>−0.266 (−1.412)</td><td>−0.215 (−1.135)</td><td>−0.242 (−1.237)</td><td>−0.649*** (−3.653)</td><td>−0.193 (−1.050)</td><td>−0.125 (−0.746)</td><td>−0.079* (−1.717)</td></tr>
+        <tr><th>投资（对数）</th><td>0.399*** (3.038)</td><td>0.354** (2.675)</td><td>0.366** (2.684)</td><td>0.090 (0.693)</td><td>0.475*** (3.625)</td><td>0.284** (2.408)</td><td>−0.039 (−0.607)</td></tr>
+        <tr><th>研发（对数）</th><td>0.228 (1.473)</td><td>0.192 (1.232)</td><td>0.246 (1.535)</td><td>0.151 (1.185)</td><td>0.157 (1.031)</td><td>0.040 (0.277)</td><td>−0.039 (−0.534)</td></tr>
+        <tr><th>工资</th><td></td><td></td><td></td><td>0.718*** (4.241)</td><td></td><td></td><td></td></tr>
+        <tr><th>商业区面积增长（对数）</th><td></td><td></td><td></td><td></td><td>0.306* (2.032)</td><td></td><td></td></tr>
+        <tr><th>住房增长（对数）</th><td></td><td></td><td></td><td></td><td></td><td>0.408*** (3.526)</td><td></td></tr>
+        <tr><th>R²</th><td>0.512</td><td>0.488</td><td>0.456</td><td>0.688</td><td>0.568</td><td>0.649</td><td>0.449</td></tr>
+        <tr><th>调整 R²</th><td>0.424</td><td>0.395</td><td>0.357</td><td>0.620</td><td>0.474</td><td>0.572</td><td>0.348</td></tr>
+        <tr><th>拉格朗日乘子（误差）</th><td>3.416 (0.065)</td><td>2.297 (0.130)</td><td>2.995 (0.084)</td><td>2.779 (0.095)</td><td>1.203 (0.272)</td><td>0.829 (0.363)</td><td>0.046 (0.829)</td></tr>
+        <tr><th>拉格朗日乘子（滞后）</th><td>2.197 (0.138)</td><td>1.731 (0.188)</td><td>1.919 (0.166)</td><td>4.208 (0.040)</td><td>1.639 (0.201)</td><td>2.308 (0.129)</td><td>0.110 (0.740)</td></tr>
+        <tr><th>Breusch–Pagan 检验</th><td>9.428 (0.151)</td><td>10.429 (0.108)</td><td>11.243 (0.081)</td><td>11.560 (0.116)</td><td>7.336 (0.395)</td><td>5.039 (0.655)</td><td>6.849 (0.335)</td></tr>
+      </tbody>
+    </table>
+    <p class="table-note">注：括号中为 t 值（拉格朗日乘子检验统计量和 Breusch–Pagan 检验统计量除外，此时显示 p 值）。WA 表示窗口平均变量（Anselin, 1988）。空间依赖性的拉格朗日乘子检验（滞后和误差）使用二阶连续性矩阵。就业增长模型从未显著附着一阶连续性。***、**、* 分别表示在 0.01、0.05、0.10 水平上显著。</p>
+  </div>
+</figure>
+<h3>生产率增长结果</h3>
+<p>表 2 以类似表 1 的方式给出以生产率增长为因变量的结果。模型 1 设定 OLS 基准模型，它相当于就业增长的基准模型再加上资本—劳动比增长。结果表明，投资、研发和资本—劳动比增长都显著且与区域生产率增长正相关，符合预期。相关多样性也显著，但与生产率增长负相关。这意味着，尽管相关多样性促进了就业增长，却会减缓生产率增长。关于生产率增长的主要假说——地方化经济促进生产率增长——未得到确认，因为 Los 指数并不显著。</p>
+<p>模型 1a 和 1b 再次通过将 1996—2001 年的生产率增长替换为不同时期（1997—2001 年和 1996—2000 年）的同一变量，检验模型 1 的稳健性。模型 1 对观测时期变化并不完全稳健，因为投资和相关多样性只在模型 1a 或 1b 之一中显著，而非在两者中都显著。因此，关于这两个变量的结论应谨慎得出。研发和资本—劳动比增长则表现出稳健性，其符号和显著性保持不变。同样，使用模型 1 将其余所有变量逐一加入，结果这些变量均与生产率增长没有显著关系（未显示），而模型 1 中显著的变量保持稳健。</p>
+<p>通过再次解释空间误差项和因变量空间滞后的拉格朗日乘子检验统计量（同样使用一阶连续性矩阵），本文检验了生产率增长是否存在空间自相关。空间滞后的拉格朗日乘子值在 5% 水平上显著（0.038），这意味着通过纳入因变量的空间滞后——即一个区域邻近区域的平均生产率增长——可以改善模型设定。模型 2 给出空间滞后模型的结果。有趣的是，生产率增长的空间滞后显著，但为负。这意味着一个区域的生产率增长与其邻近区域之间存在反向关系：被低生产率增长区域包围的区域往往具有高生产率增长，反之亦然。这一结果强调，选择 NUTS 3 作为分析单位是合理的，因为在超区域层面找不到正相关关系。</p>
+<p>最后，基准模型的 WA 设定（模型 3）显示，研发和资本—劳动比增长在该设定中仍保持为正。由于设定 3 的模型拟合相对设定 1 并未改善（反而明显下降），因此没有进一步进行 WA 设定。</p>
+<p>综上，多数模型设定表明，生产率增长的主要驱动因素是研发和资本—劳动比增长这两个“常见嫌疑人”，二者通常与工艺创新相关。重要的是，空间滞后结果显示与邻近区域之间存在负空间自相关，这支持选择 NUTS 3 区域作为相关分析层面的做法。</p>
+<figure>
+  <div class="data-block table-scroll">
+    <p class="block-caption">表 2　因变量：生产率增长</p>
+    <table class="regression-table">
+      <thead>
+        <tr>
+          <th></th>
+          <th>(1) OLS</th>
+          <th>(1a) OLS, 1996—2000</th>
+          <th>(1b) OLS, 1997—2001</th>
+          <th>(2) 空间滞后</th>
+          <th>(3) OLS (WA)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><th>常数项</th><td>−0.043 (−0.412)</td><td>−0.037 (−0.349)</td><td>−0.041 (−0.352)</td><td>−0.077 (−0.886)</td><td>0.006 (0.038)</td></tr>
+        <tr><th>无关多样性</th><td>−0.061 (−0.505)</td><td>−0.008 (−0.066)</td><td>0.019 (0.139)</td><td>0.008 (0.081)</td><td>−0.080 (−0.406)</td></tr>
+        <tr><th>相关多样性</th><td>−0.273** (−2.217)</td><td>−0.264** (−2.114)</td><td>−0.104 (−0.762)</td><td>−0.257** (−2.552)</td><td>−0.318* (−1.693)</td></tr>
+        <tr><th>Los 指数</th><td>−0.084 (−0.645)</td><td>0.044 (0.332)</td><td>0.070 (0.481)</td><td>−0.088 (−0.824)</td><td>0.094 (0.522)</td></tr>
+        <tr><th>人口密度（对数）</th><td>−0.092 (−0.642)</td><td>−0.145 (−0.991)</td><td>−0.080 (−0.505)</td><td>−0.131 (−1.103)</td><td>−0.007 (−0.149)</td></tr>
+        <tr><th>投资（对数）</th><td>0.184* (1.860)</td><td>0.134 (1.334)</td><td>0.300** (2.731)</td><td>0.201** (2.460)</td><td>0.059 (0.843)</td></tr>
+        <tr><th>研发（对数）</th><td>0.398*** (3.388)</td><td>0.431*** (3.616)</td><td>0.385*** (2.964)</td><td>0.408*** (4.239)</td><td>0.152** (2.199)</td></tr>
+        <tr><th>资本—劳动比增长</th><td>0.705*** (6.165)</td><td>0.712*** (6.134)</td><td>0.651*** (5.139)</td><td>0.761*** (8.110)</td><td>0.195** (2.468)</td></tr>
+        <tr><th>W_生产率增长</th><td></td><td></td><td></td><td>−0.418*** (−2.725)</td><td></td></tr>
+        <tr><th>R²</th><td>0.648</td><td>0.637</td><td>0.568</td><td>0.682</td><td>0.368</td></tr>
+        <tr><th>调整 R²</th><td>0.571</td><td>0.558</td><td>0.473</td><td>0.706</td><td>0.230</td></tr>
+        <tr><th>最大似然值</th><td>−35.374</td><td>−35.982</td><td>−39.482</td><td>−32.605</td><td>−47.075</td></tr>
+        <tr><th>拉格朗日乘子（误差）</th><td>1.933 (0.164)</td><td>0.045 (0.831)</td><td>0.174 (0.676)</td><td></td><td>7.280 (0.007)</td></tr>
+        <tr><th>拉格朗日乘子（滞后）</th><td>4.316 (0.038)</td><td>0.755 (0.385)</td><td>0.030 (0.862)</td><td></td><td>5.177 (0.023)</td></tr>
+        <tr><th>似然比检验</th><td></td><td></td><td></td><td>5.537 (0.019)</td><td></td></tr>
+        <tr><th>Breusch–Pagan 检验</th><td>3.776 (0.805)</td><td>4.235 (0.752)</td><td>12.251 (0.093)</td><td>2.914 (0.893)</td><td>8.082 (0.325)</td></tr>
+      </tbody>
+    </table>
+    <p class="table-note">注：括号中为 t 值（拉格朗日乘子检验统计量和 Breusch–Pagan 检验统计量除外，此时显示 p 值）。WA 表示窗口平均变量（Anselin, 1988）。空间依赖性的拉格朗日乘子检验（滞后和误差）使用一阶连续性矩阵。***、**、* 分别表示在 0.01、0.05、0.10 水平上显著。</p>
+  </div>
+</figure>
+<h3>失业增长结果</h3>
+<p>表 3 给出以失业增长和非活动率增长为因变量的结果。模型 1 设定 OLS 基准模型，它等同于生产率的基准模型，但额外纳入工资作为控制变量。从结果可以得出结论，关于失业增长的主要假说——无关多样性与失业增长负相关——得到确认。这意味着无关多样性较高的区域经历较低的失业增长率。此外，城市化经济与失业增长之间存在显著的负相关关系。这可以解释为：人口密度较高的区域，失业者在通勤范围内也有更多就业机会（亦见 Broersma and Van Dijk, 2002）。因此，城市化经济为抑制高失业增长提供了保障。研究还发现，每个 fte 研发支出相对较高以及资本—劳动比增长较高的区域，失业增长率也较高，这表明部分创新活动是节约劳动的。最后，工资对失业的预期效应也得到验证。</p>
+<p>模型 1a 和 1b 通过将 1996—2002 年的失业增长替换为不同时期（1997—2002 年和 1996—2001 年）的同一变量，检验模型 1 的稳健性。模型 1c 则通过使用非活动率增长（除失业者外还包括身体残疾者）作为同一时期的替代失业指标，提供了额外的稳健性检验。稳健性结果表明，基准模型对观测时期变化并不完全稳健，尤其是人口密度、无关多样性和资本—劳动比增长方面。在 1996—2001 年的设定（1a）中，无关多样性和控制变量都没有显著地与失业增长相关（在 5% 显著性水平上）。纳入因变量的空间误差或空间滞后设定也没有帮助：拉格朗日乘子检验统计量从未表明需要这样做。最后，基准模型的 WA 设定（设定 2）显示，当假定邻近区域影响某区域的失业时，人口密度和投资被证明能够抵消失业增长，而高工资和 Los 指数则会提高失业增长。</p>
+<p>综上，在五个模型设定中有三个发现证据表明，无关多样性能够抑制失业增长，这正是投资组合理论所预测的。控制变量的效应并不完全稳健，尽管高工资对失业的正向影响如预期那样在多数模型设定中显著。此外，人口密度对失业的负向影响（城市化经济）在五个模型中的四个中都很明显，这表明大城市为失业者提供了更多机会。</p>
+<figure>
+  <div class="data-block table-scroll">
+    <p class="block-caption">表 3　因变量：失业增长</p>
+    <table class="regression-table">
+      <thead>
+        <tr>
+          <th></th>
+          <th>(1) OLS</th>
+          <th>(1a) OLS, 1996—2001</th>
+          <th>(1b) OLS, 1997—2002</th>
+          <th>(1c) OLS（含残疾者）</th>
+          <th>(2) OLS (WA)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><th>常数项</th><td>0.021 (0.146)</td><td>−0.009 (−0.055)</td><td>0.090 (0.581)</td><td>0.029 (0.198)</td><td>−0.211 (−1.362)</td></tr>
+        <tr><th>无关多样性</th><td>−0.395** (−2.338)</td><td>−0.044 (−0.226)</td><td>−0.402** (−2.238)</td><td>−0.416** (−2.493)</td><td>−0.118 (−0.610)</td></tr>
+        <tr><th>相关多样性</th><td>0.031 (0.173)</td><td>0.182 (0.869)</td><td>0.081 (0.425)</td><td>0.099 (0.556)</td><td>−0.394* (−1.824)</td></tr>
+        <tr><th>Los 指数</th><td>0.156 (0.829)</td><td>0.112 (0.510)</td><td>0.382* (1.904)</td><td>0.015 (0.078)</td><td>0.405** (2.297)</td></tr>
+        <tr><th>人口密度（对数）</th><td>−0.569** (−2.440)</td><td>−0.057 (−0.209)</td><td>−0.564** (−2.273)</td><td>−0.484** (−2.102)</td><td>−0.224*** (−3.509)</td></tr>
+        <tr><th>投资（对数）</th><td>−0.176 (−1.045)</td><td>0.236 (1.210)</td><td>−0.036 (−0.204)</td><td>−0.189 (−1.138)</td><td>−0.199** (−2.570)</td></tr>
+        <tr><th>研发（对数）</th><td>0.394** (2.376)</td><td>0.026 (0.135)</td><td>0.259 (1.474)</td><td>0.490*** (2.991)</td><td>−0.003 (−0.037)</td></tr>
+        <tr><th>工资</th><td>0.383* (1.742)</td><td>−0.166 (−0.652)</td><td>0.409* (1.754)</td><td>0.349 (1.609)</td><td>0.401*** (3.908)</td></tr>
+        <tr><th>资本—劳动比增长</th><td>0.299* (1.866)</td><td>0.145 (0.780)</td><td>0.482*** (2.834)</td><td>0.009 (0.058)</td><td>0.119 (1.519)</td></tr>
+        <tr><th>R²</th><td>0.333</td><td>0.102</td><td>0.386</td><td>0.349</td><td>0.428</td></tr>
+        <tr><th>调整 R²</th><td>0.161</td><td>0.000</td><td>0.228</td><td>0.181</td><td>0.280</td></tr>
+        <tr><th>拉格朗日乘子（误差）</th><td>0.971 (0.324)</td><td>0.006 (0.940)</td><td>0.209 (0.648)</td><td>0.188 (0.665)</td><td>3.861 (0.049)</td></tr>
+        <tr><th>拉格朗日乘子（滞后）</th><td>1.210 (0.271)</td><td>0.034 (0.853)</td><td>0.372 (0.542)</td><td>0.335 (0.563)</td><td>3.218 (0.073)</td></tr>
+        <tr><th>Breusch–Pagan 检验</th><td>7.319 (0.503)</td><td>6.370 (0.606)</td><td>8.190 (0.415)</td><td>6.144 (0.523)</td><td>2.989 (0.934)</td></tr>
+      </tbody>
+    </table>
+    <p class="table-note">注：括号中为 t 值（拉格朗日乘子检验统计量和 Breusch–Pagan 检验统计量除外，此时显示 p 值）。WA 表示窗口平均变量（Anselin, 1988）。空间依赖性的拉格朗日乘子检验（滞后和误差）使用一阶连续性矩阵。***、**、* 分别表示在 0.01、0.05、0.10 水平上显著。</p>
+  </div>
+</figure>
+<h2 id="sec-7">6. 结论与政策含义</h2>
+<p>本研究的目标是分析多样性对区域经济增长的影响。主要贡献在于区分了无关多样性与相关多样性。无关多样性在两位数部门层面测度；相关多样性在两位数大类内部的五位数部门层面测度。这两个变量对生产率、就业和失业产生了非常不同的影响。以往研究只测度了所谓的无关多样性，因此忽略了相关多样性的重要影响（Glaeser et al., 1992；Feldman and Audretsch, 1999；Van Stel and Nieuwenhuijsen, 2004）。鉴于这些研究的动机是溢出理论，而本文将其与相关多样性联系起来，以往研究的结果在这方面可能不够精确。本文使用的无关多样性与相关多样性测度仍有改进空间，因为结果对既有的标准产业分类仍然敏感，而该分类传统上过于强调工业部门而忽视服务业。未来研究可以尝试利用基于相关性和知识流动的更深入信息，采用替代性的部门聚合方案。<sup class="fn-ref"><a id="fnref-8" href="#fn-8">8</a></sup></p>
+<p>相关多样性与雅各布斯型外部性相联系，这些外部性来自部门之间的溢出，刺激了就业创造（假说 1）；无关多样性则与防止区域遭受失业冲击的投资组合相联系（假说 3）。本文不仅考虑了相关多样性和无关多样性的效应，也考虑了地方化经济和城市化经济的效应。特别是，本文预期地方化经济存在于专业化技术集群中，主要会促进生产率增长（假说 2）。利用相关多样性、无关多样性、地方化经济和城市化经济这些变量，本研究分析了区域（NUTS 3）层面所有可能的集聚经济来源。投资、研发、资本—劳动比增长、人力资本和工资水平等控制变量也被纳入考虑。</p>
+<p>经验结果表明，相关多样性确实促进了就业增长（假说 1），而其他类型的集聚经济并不显著。由于相关多样性主要存在于人口稠密地区，而人口密度对就业增长没有显著影响，因此可以得出结论：城市中的相关多样性造就了就业创造，而不是城市密度本身。由此可以认为，雅各布斯外部性是就业增长的重要驱动力。这一结果也与演化经济学和城市生命周期理论相一致：这些理论预测，源于产品创新和新企业创建的新就业将出现在多样化城市中，而节约劳动的生产率增长更可能由位于更农村地区的大型成熟企业实现。</p>
+<p>研究还发现，无关多样性确实与失业增长负相关，这意味着区域中无关部门的存在起到了抵御失业冲击的投资组合作用（假说 3）。如预期那样，较高的工资会提高失业增长；而人口密度则会抑制失业增长。使用统计稳健性技术检验后，关于失业的结果表明并不完全稳健。就生产率增长而言，得到了更“经典”的结果：投资、研发和资本—劳动比增长是生产率提高的驱动因素。地方化经济对生产率增长的影响（假说 2）未得到支持。</p>
+<p>结合本研究和统计误差来看，就业政策应当促进相关多样性，例如通过促进利基创造和衍生企业，而不是挑选某一特定（新）部门（亦见 Raspe and Van Oort, 2006）。<sup class="fn-ref"><a id="fnref-9" href="#fn-9">9</a></sup> 基于支持相关多样性的区域政策，能够降低选错活动的风险，因为它把既有区域能力作为构建模块，来拓宽区域经济基础。同时，这类政策仍可承认通用技术（如信息和通信技术）可能具有巨大而普遍的影响，并在许多区域产生广泛的应用领域。区域相关多样性政策结合了在相关活动中专业化的优势，并应由关于通用技术的国家政策加以补充。</p>
+<h2 id="sec-8">致谢</h2>
+<p>本研究由荷兰经济事务部资助，属于“空间与生产率”研究项目的一部分。作者感谢 Herm van der Beek、Ron Boschma、Stefano Breschi、Paul Cheshire、Henri de Groot 和 Jacco Hakfoort 对本文早期版本提出的有益评论。作者还感谢格罗宁根大学的 Bart Los 提供部门间技术相似性数据。文责自负。</p>
+<h2 id="sec-9">注释</h2>
+<div class="footnote" id="fn-1"><span class="fn-num">1.</span>关于多样性与区域增长的经验研究综述，参见 Dissart（2003）和 Frenken et al.（2004）。<a class="fn-back" href="#fnref-1" aria-label="返回正文">↩</a></div>
+<div class="footnote" id="fn-2"><span class="fn-num">2.</span>异常值通过初始 z 值绝对值大于 3 来识别。修正分两步进行：（1）第一阶段在计算 z 值时排除异常值，同时允许其余非异常观测值的变异；（2）第二阶段将异常值以较高的相对值重新纳入数据集（异常值确实反映现实，不应完全从分析中排除）。<a class="fn-back" href="#fnref-2" aria-label="返回正文">↩</a></div>
+<div class="footnote" id="fn-3"><span class="fn-num">3.</span>还使用 Glaeser et al.（1992）提出的专业化指标，并按四个部门分类进行了回归：工业活动；分配与运输服务；消费者服务；生产者服务。这些指标从未显著（Frenken et al., 2004）。<a class="fn-back" href="#fnref-3" aria-label="返回正文">↩</a></div>
+<div class="footnote" id="fn-4"><span class="fn-num">4.</span>这可能指向内生性。<a class="fn-back" href="#fnref-4" aria-label="返回正文">↩</a></div>
+<div class="footnote" id="fn-5"><span class="fn-num">5.</span>还检验了更高阶连续性空间依赖，以及基于实际距离（公里）的一阶和二阶逆距离权重；这些空间权重设定都没有显著更好地捕捉空间依赖。<a class="fn-back" href="#fnref-5" aria-label="返回正文">↩</a></div>
+<div class="footnote" id="fn-6"><span class="fn-num">6.</span>根据空间滞后依赖的拉格朗日乘子检验，表 1 中模型（2）采用空间滞后设定可能是合适的。然而，该模型存在异方差性，而无法为其构造合适的工具变量。<a class="fn-back" href="#fnref-6" aria-label="返回正文">↩</a></div>
+<div class="footnote" id="fn-7"><span class="fn-num">7.</span>在 Spacestat 中使用一阶连续性矩阵计算 WA 值（Anselin, 1988）。不过需要指出，熵值（用于表示无关多样性和相关多样性）和 Los 指数的窗口平均值不能简单地计算为一个区域及其邻接区域的平均值，因为这些指数反映的是经济的定性状态，而非定量值。当跨区域聚合分布时，窗口平均熵应根据新得到的超区域层面频率分布来计算。<a class="fn-back" href="#fnref-7" aria-label="返回正文">↩</a></div>
+<div class="footnote" id="fn-8"><span class="fn-num">8.</span>Siegel et al.（1995）、Verspagen（1997）、Wagner（2000）和 Breschi et al.（2003）已在多样性和相关性测度方法上取得进展。然而，这些方法对数据要求很高。<a class="fn-back" href="#fnref-8" aria-label="返回正文">↩</a></div>
+<div class="footnote" id="fn-9"><span class="fn-num">9.</span>作者认识到，相关多样性在某些部门中比在其他部门中产生更多知识溢出。<a class="fn-back" href="#fnref-9" aria-label="返回正文">↩</a></div>
+<h2 id="sec-10">参考文献</h2>
+<p>ANSELIN L. (1988) Spatial Econometrics: Methods and Models, Kluwer, Dordrecht.</p>
+<p>ATTARAN M. (1986) Industrial diversity and economic performance in U. S. areas, Annals of Regional Science 20, 44–54.</p>
+<p>BONGAERTS D., CÖRVERS F. and HENSEN M. (2004) The Delineation and Coherence of Functional and Administrative Regions in the Netherlands, Ministry of Economic Affairs, The Hague.</p>
+<p>BRESCHI S., LISSONI F. and MALERBA F. (2003) Knowledge-relatedness in firm technological diversification, Research Policy 32, 69–87.</p>
+<p>BROERSMA L. and OOSTERHAVEN J. (2004) Regionale Arbeidsproductiviteit: Niveau, groei en verklaring, Ministry of Economic Affairs, The Hague (available at: http://www.minez.nl).</p>
+<p>BROERSMA L. and VAN DIJK J. (2002) Regional labour market dynamics in the Netherlands, Papers in Regional Science 81, 343–364.</p>
+<p>DISSART J. C. (2003) Regional economic diversity and regional economic stability: research results and agenda, International Regional Science Review 26, 423–446.</p>
+<p>FELDMAN M. P. and AUDRETSCH D. B. (1999) Innovation in cities: science-based diversity, specialization and localized competition, European Economic Review 43, 409–429.</p>
+<p>FESER E. J. (2002) Tracing the sources of local external economies, Urban Studies 39, 2485–2506.</p>
+<p>FRENKEN K., VAN OORT F. G., VERBURG T. and BOSCHMA R. A. (2004) Variety and Regional Economic Growth in the Netherlands, Ministry of Economic Affairs, The Hague (available at: http://www.minez.nl).</p>
+<p>GLAESER E. L., KALLAL H., SCHEINKMAN J. and SHLEIFER A. (1992) Growth in cities, Journal of Political Economy 100, 1126–1152.</p>
+<p>HAUG P. (2004) Diversifikation und regionale Wirtschafts- und Beschäftigungsentwicklung. Eine empirische Analyse für ausgewählte deutsche Gebiete, Review of Regional Research 24, 177–195.</p>
+<p>HENDERSON J. V. (2003) Marshall’s scale economies, Journal of Urban Economics 53, 1–28.</p>
+<p>JACOBS J. (1969) The Economy of Cities, Vintage, New York, NY.</p>
+<p>JACQUEMIN A. P. and BERRY C. H. (1979) Entropy measure of diversification and corporate growth, Journal of Industrial Economics 27, 359–369.</p>
+<p>JAFFE A. B. (1986) Technological opportunity and spillovers of R&amp;D, American Economic Review 76, 984–1001.</p>
+<p>KIM S. J. (1997) Productivity of Cities, Ashgate, Aldershot.</p>
+<p>KORT J. R. (1981) Regional economic instability and industrial diversification in the U. S., Land Economics 57, 596–608.</p>
+<p>KRUGMAN P. R. (1991) Increasing returns and economic geography, Journal of Political Economy 99, 483–499.</p>
+<p>KRUGMAN P. R. (1993) Lessons of Massachusetts for EMU, in TORRES F. and GIAVAZZI F. (Eds) Adjustment and Growth in the European Monetary Union, pp. 241–269, Cambridge University Press, Cambridge.</p>
+<p>LOS B. (2000) The empirical performance of a new inter-industry technology spillover measure, in SAVIOTTI P. P. and NOOTEBOOM B. (Eds) Technology and Knowledge, pp. 118–151, Edward Elgar, Cheltenham.</p>
+<p>MONTGOMERY C. A. (1994) Corporate diversification, Journal of Economic Perspectives 8, 163–178.</p>
+<p>PASINETTI L. L. (1993) Structural Economic Dynamics, Cambridge University Press, Cambridge.</p>
+<p>QUIGLY J. M. (1998) Urban diversity and economic growth, Journal of Economic Perspectives 12, 127–138.</p>
+<p>RASPE O. and VAN OORT F. (2006) The knowledge economy and urban economic growth, European Planning Studies 14, 1209–1234.</p>
+<p>SAVIOTTI P. P. and PYKA A. (2004) Economic development by the creation of new sectors, Journal of Evolutionary Economics 14, 1–35.</p>
+<p>SIEGEL P. B., JOHNSON T. G. and ALWANG J. (1995) Regional economic diversity and diversification, Growth and Change 26, 261–285.</p>
+<p>SOLOW R. M. (1957) Technical change and the aggregate production function, Review of Economics and Statistics 39, 312–320.</p>
+<p>TEECE D. J., RUMELT R., DOSI G. and WINTER S. G. (1994) Understanding corporate coherence: theory and evidence, Journal of Economic Behaviour Organisation 23, 1–30.</p>
+<p>THEIL H. (1972) Statistical Decomposition Analysis, North-Holland, Amsterdam.</p>
+<p>VAN OORT F. G. (2004) Urban Growth and Innovation. Spatially Bounded Externalities in the Netherlands, Ashgate, Aldershot.</p>
+<p>VAN STEL A. J. and NIEUWENHUIJSEN H. R. (2004) Knowledge spillovers and economic growth: an analysis using data of Dutch regions in the period 1987–1995, Regional Studies 38, 393–407.</p>
+<p>VERNON R. (1966) International investment and international trade in the product lifecycle, Quarterly Journal of Economics 80, 190–207.</p>
+<p>VERSPAGEN B. (1997) Measuring inter-sectoral technology spillovers: estimates from the European and US patent office databases, Economic Systems Research 9, 49–67.</p>
+<p>WAGNER J. E. (2000) Regional economic diversity: action, concept, or state of confusion, Journal of Regional Analysis and Policy 30, 1–22.</p>
+<p>WASYLENKO M. J. and ERICKSON R. A. (1978) On measuring economic diversification: comment, Land Economics 54, 106–110.</p>
+    </article>
+  </main>
+</body>
+</html>

@@ -1,0 +1,9 @@
+{
+  "name": "literature-reading",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Static site for Chinese-translated academic papers",
+  "dependencies": {
+    "katex": "^0.16.22"
+  }
+}
