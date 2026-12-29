@@ -517,7 +517,15 @@ def markdown_to_html(md: str) -> str:
             while i < len(lines) and lines[i].strip():
                 block.append(lines[i])
                 i += 1
-            out.append("\n".join(block))
+            raw = "\n".join(block)
+            # 图注位于原始 HTML 中，仍需按行内 Markdown 处理数学公式
+            raw = re.sub(
+                r"(<figcaption>)(.*?)(</figcaption>)",
+                lambda m: m.group(1) + inline(m.group(2)) + m.group(3),
+                raw,
+                flags=re.S,
+            )
+            out.append(raw)
             continue
 
         # 独立数学公式 $$ ... $$
