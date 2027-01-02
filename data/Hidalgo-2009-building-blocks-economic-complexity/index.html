@@ -32,7 +32,7 @@ main {
 a { color: var(--accent); text-decoration: none; }
 a:hover { text-decoration: underline; }
 .back {
-  margin-bottom: 24px;
+  margin-bottom: 14px;
   font-size: 15px;
 }
 
@@ -58,16 +58,42 @@ a:hover { text-decoration: underline; }
   }
 }
 .paper-header {
-  margin-bottom: 36px;
-  padding-bottom: 24px;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  margin-bottom: 24px;
+  padding: 16px 0 20px;
+  background: var(--bg);
   border-bottom: 1px solid var(--border);
 }
 .original-title {
+  display: block;
+  width: 100%;
   margin: 0 0 8px;
+  padding: 0;
+  border: 0;
+  background: none;
   color: var(--muted);
+  font: inherit;
   font-size: 15px;
   line-height: 1.55;
   letter-spacing: 0.01em;
+  text-align: left;
+  cursor: pointer;
+}
+.original-title:hover,
+.original-title[aria-expanded="true"] {
+  color: var(--fg);
+}
+.original-title::after {
+  content: "▸";
+  display: inline-block;
+  margin-left: 6px;
+  font-size: 12px;
+  transition: transform 0.15s;
+}
+.original-title[aria-expanded="true"]::after {
+  transform: rotate(90deg);
 }
 .paper-meta-grid {
   display: grid;
@@ -77,22 +103,57 @@ a:hover { text-decoration: underline; }
   font-size: 14px;
   color: var(--muted);
 }
+.paper-meta-grid[hidden] {
+  display: none;
+}
 .paper-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
   margin: 16px 0 0;
   font-size: 15px;
 }
-.paper-links a {
+.paper-links a,
+.paper-links button {
   display: inline-block;
   padding: 6px 12px;
   border: 1px solid var(--border);
   border-radius: 8px;
   background: #fff;
   color: var(--fg);
+  font: inherit;
+  line-height: 1.5;
+  cursor: pointer;
 }
-.paper-links a:hover {
+.paper-links a:hover,
+.paper-links button:hover {
   border-color: var(--accent);
   color: var(--fg);
   text-decoration: none;
+}
+.paper-links .note-toggle[aria-expanded="true"] {
+  border-color: var(--accent);
+  background: var(--quote-bg);
+  color: var(--accent);
+}
+.note-panel {
+  margin: 0 0 32px;
+  scroll-margin-top: var(--header-offset, 220px);
+}
+.note-panel[hidden] {
+  display: none;
+}
+.note-title {
+  margin: 0 0 14px;
+  padding-top: 8px;
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.75rem;
+  letter-spacing: 0;
+}
+.note-article > :first-child {
+  margin-top: 0;
 }
 .toc {
   margin: 0 0 32px;
@@ -118,7 +179,7 @@ article h1 {
 }
 article h2 {
   margin: 34px 0 14px;
-  scroll-margin-top: 20px;
+  scroll-margin-top: var(--header-offset, 220px);
   padding-top: 8px;
   font-size: 1.25rem;
   font-weight: 700;
@@ -309,19 +370,66 @@ article figcaption {
     grid-template-columns: minmax(0, 1fr);
     font-size: 15px;
   }
+  .paper-header {
+    padding: 12px 0 16px;
+    margin-bottom: 20px;
+  }
 }
   </style>
 </head>
 <body>
   <main>
-    <nav class="back"><a href="../../index.html">← 返回首页</a></nav>
     <header class="paper-header">
-      <p class="original-title">The building blocks of economic complexity</p>
-      <div class="paper-meta-grid">
+      <nav class="back"><a href="../../index.html">← 返回首页</a></nav>
+      <button type="button" class="original-title meta-toggle" aria-expanded="false" aria-controls="paper-meta">The building blocks of economic complexity</button>
+      <div class="paper-meta-grid" id="paper-meta" hidden>
         <span class="meta-item"><span class="meta-label">作者：</span><span class="meta-text">César A. Hidalgo, Ricardo Hausmann</span></span><span class="meta-item"><span class="meta-label">发表时间：</span><span class="meta-text">2009</span></span><span class="meta-item"><span class="meta-label">期刊：</span><span class="meta-text">Proceedings of the National Academy of Sciences</span></span><span class="meta-item"><span class="meta-label">DOI：</span><span class="meta-text">10.1073/pnas.0900943106</span></span>
       </div>
-      <p class="paper-links"><a href="paper.pdf">查看 PDF 原文</a></p>
+      <p class="paper-links"><a href="paper.pdf">查看 PDF 原文</a><button type="button" class="note-toggle" aria-expanded="false" aria-controls="note-panel">阅读笔记</button></p>
     </header>
+    <section class="note-panel" id="note-panel" aria-label="阅读笔记" hidden>
+      <h2 class="note-title">阅读笔记</h2>
+      <article class="note-article">
+<h2>正文中出现次数较多的论文</h2>
+<p>正文共识别 24 次文献引用，涉及 18 篇不同论文。下表按出现次数 ≥2 截断，共 5 篇入表，占不同论文的 27.8%，覆盖全部引用次数的 45.8%。</p>
+<table>
+<tr><th>出现次数</th><th>论文数</th><th>占不同论文比例</th><th>占全部论文出现次数比例</th><th>是否入表</th></tr>
+<tr><td>3</td><td>1</td><td>5.6%</td><td>12.5%</td><td>是</td></tr>
+<tr><td>2</td><td>4</td><td>22.2%</td><td>33.3%</td><td>是</td></tr>
+<tr><td>1</td><td>13</td><td>72.2%</td><td>54.2%</td><td>否</td></tr>
+</table>
+<table>
+<tr><th>排名</th><th>论文</th><th>出现次数</th></tr>
+<tr><td>1</td><td>Grossman and Helpman (1991)</td><td>3</td></tr>
+<tr><td>2</td><td>Smith (1776)</td><td>2</td></tr>
+<tr><td>2</td><td>Romer (1990)</td><td>2</td></tr>
+<tr><td>2</td><td>Maslov and Sneppen (2002)</td><td>2</td></tr>
+<tr><td>2</td><td>Newman (2002)</td><td>2</td></tr>
+</table>
+<h2>正文中出现次数较多的作者</h2>
+<p>正文共出现 29 位不同作者，作者出现合计 43 次。下表按出现次数 ≥2 截断，共 11 位入表，占不同作者的 37.9%，覆盖全部作者出现次数的 58.1%。</p>
+<table>
+<tr><th>出现次数</th><th>作者数</th><th>占不同作者比例</th><th>占全部作者出现次数比例</th><th>是否入表</th></tr>
+<tr><td>3</td><td>3</td><td>10.3%</td><td>20.9%</td><td>是</td></tr>
+<tr><td>2</td><td>8</td><td>27.6%</td><td>37.2%</td><td>是</td></tr>
+<tr><td>1</td><td>18</td><td>62.1%</td><td>41.9%</td><td>否</td></tr>
+</table>
+<table>
+<tr><th>排名</th><th>作者</th><th>出现次数</th></tr>
+<tr><td>1</td><td>Grossman</td><td>3</td></tr>
+<tr><td>1</td><td>Helpman</td><td>3</td></tr>
+<tr><td>1</td><td>Hausmann</td><td>3</td></tr>
+<tr><td>4</td><td>Smith</td><td>2</td></tr>
+<tr><td>4</td><td>Romer</td><td>2</td></tr>
+<tr><td>4</td><td>Maslov</td><td>2</td></tr>
+<tr><td>4</td><td>Sneppen</td><td>2</td></tr>
+<tr><td>4</td><td>Newman</td><td>2</td></tr>
+<tr><td>4</td><td>Hirschman</td><td>2</td></tr>
+<tr><td>4</td><td>Hidalgo</td><td>2</td></tr>
+<tr><td>4</td><td>Klinger</td><td>2</td></tr>
+</table>
+      </article>
+    </section>
     <nav class="toc" aria-label="目录"><ul><li><a href="#sec-1">摘要</a></li><li><a href="#sec-2">方法</a></li><li><a href="#sec-3">结果</a></li><li><a href="#sec-4">讨论</a></li><li><a href="#sec-5">致谢</a></li><li><a href="#sec-6">参考文献</a></li><li><a href="#sec-7">注释</a></li></ul></nav>
     <article>
 <h1>经济复杂性的构建基石</h1>
@@ -441,5 +549,55 @@ c-16-25.333-24-45-24-59z"/></svg></span></span></span></span></span></span></spa
 <div class="footnote" id="fn-2"><span class="fn-num">2.</span>事实上，较贫穷国家以劳动替代资本是很常见的。例如，在美国修建一条道路由一个相对较小的工人团队完成，每个人都专门操作不同的机器或技术；而较不富裕的经济体往往会使用更多工人、但专业化程度较低，因为在较贫穷经济体中机器相对于劳动的成本更高。因此，我们应当预期贫穷国家在生产产品时使用的劳动投入少于美国劳动数据所报告的水平，这反而会强化图 2D 所呈现的效应。<a class="fn-back" href="#fnref-2" aria-label="返回正文">↩</a></div>
     </article>
   </main>
+  <script>
+    (function () {
+      var header = document.querySelector(".paper-header");
+      if (!header) return;
+      function updateOffset() {
+        document.documentElement.style.setProperty(
+          "--header-offset", header.offsetHeight + 16 + "px"
+        );
+      }
+      var metaToggle = header.querySelector(".meta-toggle");
+      var meta = document.getElementById("paper-meta");
+      if (metaToggle && meta) {
+        metaToggle.addEventListener("click", function () {
+          var open = meta.hidden;
+          meta.hidden = !open;
+          metaToggle.setAttribute("aria-expanded", String(open));
+          updateOffset();
+        });
+      }
+      updateOffset();
+      window.addEventListener("resize", updateOffset);
+      window.addEventListener("load", updateOffset);
+    })();
+  </script>
+  <script>
+    (function () {
+      var toggle = document.querySelector(".note-toggle");
+      var panel = document.getElementById("note-panel");
+      if (!toggle || !panel) return;
+      function setOpen(open, scroll) {
+        panel.hidden = !open;
+        toggle.setAttribute("aria-expanded", String(open));
+        if (open) {
+          try {
+            history.replaceState(null, "", "#note");
+          } catch (err) {}
+          if (scroll) panel.scrollIntoView({ behavior: "smooth", block: "start" });
+        } else {
+          try {
+            history.replaceState(null, "", location.pathname + location.search);
+          } catch (err) {}
+          toggle.focus();
+        }
+      }
+      toggle.addEventListener("click", function () {
+        setOpen(panel.hidden, true);
+      });
+      if (location.hash === "#note") setOpen(true, false);
+    })();
+  </script>
 </body>
 </html>

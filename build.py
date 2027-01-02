@@ -4,6 +4,7 @@
 目录约定：
     data/<literature>/meta.json   文献元数据
     data/<literature>/paper.md    中文译稿（Markdown）
+    data/<literature>/note.md     阅读笔记（Markdown，可选）
     data/<literature>/paper.pdf   论文原文（可选）
     data/<literature>/index.html  生成的阅读页面
 
@@ -55,7 +56,7 @@ main {
 a { color: var(--accent); text-decoration: none; }
 a:hover { text-decoration: underline; }
 .back {
-  margin-bottom: 24px;
+  margin-bottom: 14px;
   font-size: 15px;
 }
 
@@ -166,16 +167,42 @@ a.session:hover {
 
 ARTICLE_CSS = """
 .paper-header {
-  margin-bottom: 36px;
-  padding-bottom: 24px;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  margin-bottom: 24px;
+  padding: 16px 0 20px;
+  background: var(--bg);
   border-bottom: 1px solid var(--border);
 }
 .original-title {
+  display: block;
+  width: 100%;
   margin: 0 0 8px;
+  padding: 0;
+  border: 0;
+  background: none;
   color: var(--muted);
+  font: inherit;
   font-size: 15px;
   line-height: 1.55;
   letter-spacing: 0.01em;
+  text-align: left;
+  cursor: pointer;
+}
+.original-title:hover,
+.original-title[aria-expanded="true"] {
+  color: var(--fg);
+}
+.original-title::after {
+  content: "▸";
+  display: inline-block;
+  margin-left: 6px;
+  font-size: 12px;
+  transition: transform 0.15s;
+}
+.original-title[aria-expanded="true"]::after {
+  transform: rotate(90deg);
 }
 .paper-meta-grid {
   display: grid;
@@ -185,22 +212,57 @@ ARTICLE_CSS = """
   font-size: 14px;
   color: var(--muted);
 }
+.paper-meta-grid[hidden] {
+  display: none;
+}
 .paper-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
   margin: 16px 0 0;
   font-size: 15px;
 }
-.paper-links a {
+.paper-links a,
+.paper-links button {
   display: inline-block;
   padding: 6px 12px;
   border: 1px solid var(--border);
   border-radius: 8px;
   background: #fff;
   color: var(--fg);
+  font: inherit;
+  line-height: 1.5;
+  cursor: pointer;
 }
-.paper-links a:hover {
+.paper-links a:hover,
+.paper-links button:hover {
   border-color: var(--accent);
   color: var(--fg);
   text-decoration: none;
+}
+.paper-links .note-toggle[aria-expanded="true"] {
+  border-color: var(--accent);
+  background: var(--quote-bg);
+  color: var(--accent);
+}
+.note-panel {
+  margin: 0 0 32px;
+  scroll-margin-top: var(--header-offset, 220px);
+}
+.note-panel[hidden] {
+  display: none;
+}
+.note-title {
+  margin: 0 0 14px;
+  padding-top: 8px;
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.75rem;
+  letter-spacing: 0;
+}
+.note-article > :first-child {
+  margin-top: 0;
 }
 .toc {
   margin: 0 0 32px;
@@ -226,7 +288,7 @@ article h1 {
 }
 article h2 {
   margin: 34px 0 14px;
-  scroll-margin-top: 20px;
+  scroll-margin-top: var(--header-offset, 220px);
   padding-top: 8px;
   font-size: 1.25rem;
   font-weight: 700;
@@ -416,6 +478,10 @@ article figcaption {
   .paper-meta-grid {
     grid-template-columns: minmax(0, 1fr);
     font-size: 15px;
+  }
+  .paper-header {
+    padding: 12px 0 16px;
+    margin-bottom: 20px;
   }
 }
 """
@@ -791,8 +857,81 @@ def add_toc(body_html: str) -> tuple[str, str]:
 
 def article_page(meta: dict, body_html: str, root_rel: str, literature_dir: Path) -> str:
     body_html, toc_html = add_toc(body_html)
+
+    note_path = literature_dir / "note.md"
+    note_html = ""
+    note_button = ""
+    note_panel = ""
+    note_script = ""
+    header_script = '''  <script>
+    (function () {
+      var header = document.querySelector(".paper-header");
+      if (!header) return;
+      function updateOffset() {
+        document.documentElement.style.setProperty(
+          "--header-offset", header.offsetHeight + 16 + "px"
+        );
+      }
+      var metaToggle = header.querySelector(".meta-toggle");
+      var meta = document.getElementById("paper-meta");
+      if (metaToggle && meta) {
+        metaToggle.addEventListener("click", function () {
+          var open = meta.hidden;
+          meta.hidden = !open;
+          metaToggle.setAttribute("aria-expanded", String(open));
+          updateOffset();
+        });
+      }
+      updateOffset();
+      window.addEventListener("resize", updateOffset);
+      window.addEventListener("load", updateOffset);
+    })();
+  </script>
+'''
+    if note_path.exists():
+        note_body = markdown_to_html(note_path.read_text(encoding="utf-8"))
+        note_html = note_body
+        note_button = (
+            '<button type="button" class="note-toggle" '
+            'aria-expanded="false" aria-controls="note-panel">阅读笔记</button>'
+        )
+        note_panel = f"""    <section class="note-panel" id="note-panel" aria-label="阅读笔记" hidden>
+      <h2 class="note-title">阅读笔记</h2>
+      <article class="note-article">
+{note_body}
+      </article>
+    </section>
+"""
+        note_script = '''  <script>
+    (function () {
+      var toggle = document.querySelector(".note-toggle");
+      var panel = document.getElementById("note-panel");
+      if (!toggle || !panel) return;
+      function setOpen(open, scroll) {
+        panel.hidden = !open;
+        toggle.setAttribute("aria-expanded", String(open));
+        if (open) {
+          try {
+            history.replaceState(null, "", "#note");
+          } catch (err) {}
+          if (scroll) panel.scrollIntoView({ behavior: "smooth", block: "start" });
+        } else {
+          try {
+            history.replaceState(null, "", location.pathname + location.search);
+          } catch (err) {}
+          toggle.focus();
+        }
+      }
+      toggle.addEventListener("click", function () {
+        setOpen(panel.hidden, true);
+      });
+      if (location.hash === "#note") setOpen(true, false);
+    })();
+  </script>
+'''
+
     katex_css = ""
-    if 'class="katex"' in body_html:
+    if 'class="katex"' in body_html + note_html:
         katex_css = (
             f'  <link rel="stylesheet" '
             f'href="{html.escape(root_rel)}assets/katex/katex.min.css">\n'
@@ -806,9 +945,14 @@ def article_page(meta: dict, body_html: str, root_rel: str, literature_dir: Path
             meta_item("DOI", meta["doi"]),
         ]
     )
-    pdf_link = ""
+    links = []
     if (literature_dir / "paper.pdf").exists():
-        pdf_link = '<p class="paper-links"><a href="paper.pdf">查看 PDF 原文</a></p>'
+        links.append('<a href="paper.pdf">查看 PDF 原文</a>')
+    if note_button:
+        links.append(note_button)
+    links_html = (
+        f'      <p class="paper-links">{"".join(links)}</p>\n' if links else ""
+    )
 
     return f"""<!DOCTYPE html>
 <html lang="zh-CN">
@@ -823,20 +967,19 @@ def article_page(meta: dict, body_html: str, root_rel: str, literature_dir: Path
 </head>
 <body>
   <main>
-    <nav class="back"><a href="{html.escape(root_rel)}index.html">← 返回首页</a></nav>
     <header class="paper-header">
-      <p class="original-title">{html.escape(meta["title"])}</p>
-      <div class="paper-meta-grid">
+      <nav class="back"><a href="{html.escape(root_rel)}index.html">← 返回首页</a></nav>
+      <button type="button" class="original-title meta-toggle" aria-expanded="false" aria-controls="paper-meta">{html.escape(meta["title"])}</button>
+      <div class="paper-meta-grid" id="paper-meta" hidden>
         {meta_html}
       </div>
-      {pdf_link}
-    </header>
-    {toc_html}
+{links_html}    </header>
+{note_panel}    {toc_html}
     <article>
 {body_html}
     </article>
   </main>
-</body>
+{header_script}{note_script}</body>
 </html>
 """
 

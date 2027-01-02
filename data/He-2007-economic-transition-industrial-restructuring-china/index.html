@@ -32,7 +32,7 @@ main {
 a { color: var(--accent); text-decoration: none; }
 a:hover { text-decoration: underline; }
 .back {
-  margin-bottom: 24px;
+  margin-bottom: 14px;
   font-size: 15px;
 }
 
@@ -58,16 +58,42 @@ a:hover { text-decoration: underline; }
   }
 }
 .paper-header {
-  margin-bottom: 36px;
-  padding-bottom: 24px;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  margin-bottom: 24px;
+  padding: 16px 0 20px;
+  background: var(--bg);
   border-bottom: 1px solid var(--border);
 }
 .original-title {
+  display: block;
+  width: 100%;
   margin: 0 0 8px;
+  padding: 0;
+  border: 0;
+  background: none;
   color: var(--muted);
+  font: inherit;
   font-size: 15px;
   line-height: 1.55;
   letter-spacing: 0.01em;
+  text-align: left;
+  cursor: pointer;
+}
+.original-title:hover,
+.original-title[aria-expanded="true"] {
+  color: var(--fg);
+}
+.original-title::after {
+  content: "▸";
+  display: inline-block;
+  margin-left: 6px;
+  font-size: 12px;
+  transition: transform 0.15s;
+}
+.original-title[aria-expanded="true"]::after {
+  transform: rotate(90deg);
 }
 .paper-meta-grid {
   display: grid;
@@ -77,22 +103,57 @@ a:hover { text-decoration: underline; }
   font-size: 14px;
   color: var(--muted);
 }
+.paper-meta-grid[hidden] {
+  display: none;
+}
 .paper-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
   margin: 16px 0 0;
   font-size: 15px;
 }
-.paper-links a {
+.paper-links a,
+.paper-links button {
   display: inline-block;
   padding: 6px 12px;
   border: 1px solid var(--border);
   border-radius: 8px;
   background: #fff;
   color: var(--fg);
+  font: inherit;
+  line-height: 1.5;
+  cursor: pointer;
 }
-.paper-links a:hover {
+.paper-links a:hover,
+.paper-links button:hover {
   border-color: var(--accent);
   color: var(--fg);
   text-decoration: none;
+}
+.paper-links .note-toggle[aria-expanded="true"] {
+  border-color: var(--accent);
+  background: var(--quote-bg);
+  color: var(--accent);
+}
+.note-panel {
+  margin: 0 0 32px;
+  scroll-margin-top: var(--header-offset, 220px);
+}
+.note-panel[hidden] {
+  display: none;
+}
+.note-title {
+  margin: 0 0 14px;
+  padding-top: 8px;
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.75rem;
+  letter-spacing: 0;
+}
+.note-article > :first-child {
+  margin-top: 0;
 }
 .toc {
   margin: 0 0 32px;
@@ -118,7 +179,7 @@ article h1 {
 }
 article h2 {
   margin: 34px 0 14px;
-  scroll-margin-top: 20px;
+  scroll-margin-top: var(--header-offset, 220px);
   padding-top: 8px;
   font-size: 1.25rem;
   font-weight: 700;
@@ -309,19 +370,84 @@ article figcaption {
     grid-template-columns: minmax(0, 1fr);
     font-size: 15px;
   }
+  .paper-header {
+    padding: 12px 0 16px;
+    margin-bottom: 20px;
+  }
 }
   </style>
 </head>
 <body>
   <main>
-    <nav class="back"><a href="../../index.html">← 返回首页</a></nav>
     <header class="paper-header">
-      <p class="original-title">Economic Transition and Industrial Restructuring in China: Structural Convergence or Divergence?</p>
-      <div class="paper-meta-grid">
+      <nav class="back"><a href="../../index.html">← 返回首页</a></nav>
+      <button type="button" class="original-title meta-toggle" aria-expanded="false" aria-controls="paper-meta">Economic Transition and Industrial Restructuring in China: Structural Convergence or Divergence?</button>
+      <div class="paper-meta-grid" id="paper-meta" hidden>
         <span class="meta-item"><span class="meta-label">作者：</span><span class="meta-text">He Canfei, Zhu Shengjun</span></span><span class="meta-item"><span class="meta-label">发表时间：</span><span class="meta-text">2007</span></span><span class="meta-item"><span class="meta-label">期刊：</span><span class="meta-text">Post-Communist Economies</span></span><span class="meta-item"><span class="meta-label">DOI：</span><span class="meta-text">10.1080/14631370701503448</span></span>
       </div>
-      <p class="paper-links"><a href="paper.pdf">查看 PDF 原文</a></p>
+      <p class="paper-links"><a href="paper.pdf">查看 PDF 原文</a><button type="button" class="note-toggle" aria-expanded="false" aria-controls="note-panel">阅读笔记</button></p>
     </header>
+    <section class="note-panel" id="note-panel" aria-label="阅读笔记" hidden>
+      <h2 class="note-title">阅读笔记</h2>
+      <article class="note-article">
+<h2>正文中出现次数较多的论文</h2>
+<p>正文共识别 103 次文献引用，涉及 52 篇不同论文。下表按出现次数 ≥3 截断，共 13 篇入表，占不同论文的 25.0%，覆盖全部引用次数的 51.5%。</p>
+<table>
+<tr><th>出现次数</th><th>论文数</th><th>占不同论文比例</th><th>占全部论文出现次数比例</th><th>是否入表</th></tr>
+<tr><td>7</td><td>1</td><td>1.9%</td><td>6.8%</td><td>是</td></tr>
+<tr><td>5</td><td>2</td><td>3.8%</td><td>9.7%</td><td>是</td></tr>
+<tr><td>4</td><td>6</td><td>11.5%</td><td>23.3%</td><td>是</td></tr>
+<tr><td>3</td><td>4</td><td>7.7%</td><td>11.7%</td><td>是</td></tr>
+<tr><td>2</td><td>11</td><td>21.2%</td><td>21.4%</td><td>否</td></tr>
+<tr><td>1</td><td>28</td><td>53.8%</td><td>27.2%</td><td>否</td></tr>
+</table>
+<table>
+<tr><th>排名</th><th>论文</th><th>出现次数</th></tr>
+<tr><td>1</td><td>Young (2000)</td><td>7</td></tr>
+<tr><td>2</td><td>Poncet (2005)</td><td>5</td></tr>
+<tr><td>2</td><td>Bai et al. (2004)</td><td>5</td></tr>
+<tr><td>4</td><td>Fujita &amp; Hu (2001)</td><td>4</td></tr>
+<tr><td>4</td><td>Poncet (2003)</td><td>4</td></tr>
+<tr><td>4</td><td>Thun (2004)</td><td>4</td></tr>
+<tr><td>4</td><td>Abegaz (2002)</td><td>4</td></tr>
+<tr><td>4</td><td>Ruttan (2001)</td><td>4</td></tr>
+<tr><td>4</td><td>He &amp; Xie (2006)</td><td>4</td></tr>
+<tr><td>10</td><td>Zhao &amp; Zhang (1999)</td><td>3</td></tr>
+<tr><td>10</td><td>Sun (1999)</td><td>3</td></tr>
+<tr><td>10</td><td>Li et al. (2003)</td><td>3</td></tr>
+<tr><td>10</td><td>Hu &amp; Zhang (2005)</td><td>3</td></tr>
+</table>
+<h2>正文中出现次数较多的作者</h2>
+<p>正文共出现 54 位不同作者，作者出现合计 125 次。下表按出现次数 ≥4 截断，共 13 位入表，占不同作者的 24.1%，覆盖全部作者出现次数的 51.2%。</p>
+<table>
+<tr><th>出现次数</th><th>作者数</th><th>占不同作者比例</th><th>占全部作者出现次数比例</th><th>是否入表</th></tr>
+<tr><td>9</td><td>1</td><td>1.9%</td><td>7.2%</td><td>是</td></tr>
+<tr><td>7</td><td>1</td><td>1.9%</td><td>5.6%</td><td>是</td></tr>
+<tr><td>6</td><td>1</td><td>1.9%</td><td>4.8%</td><td>是</td></tr>
+<tr><td>5</td><td>2</td><td>3.7%</td><td>8.0%</td><td>是</td></tr>
+<tr><td>4</td><td>8</td><td>14.8%</td><td>25.6%</td><td>是</td></tr>
+<tr><td>3</td><td>5</td><td>9.3%</td><td>12.0%</td><td>否</td></tr>
+<tr><td>2</td><td>10</td><td>18.5%</td><td>16.0%</td><td>否</td></tr>
+<tr><td>1</td><td>26</td><td>48.1%</td><td>20.8%</td><td>否</td></tr>
+</table>
+<table>
+<tr><th>排名</th><th>作者</th><th>出现次数</th></tr>
+<tr><td>1</td><td>Poncet</td><td>9</td></tr>
+<tr><td>2</td><td>Young</td><td>7</td></tr>
+<tr><td>3</td><td>Zhang</td><td>6</td></tr>
+<tr><td>4</td><td>Bai</td><td>5</td></tr>
+<tr><td>4</td><td>He</td><td>5</td></tr>
+<tr><td>6</td><td>Wei</td><td>4</td></tr>
+<tr><td>6</td><td>Fujita</td><td>4</td></tr>
+<tr><td>6</td><td>Hu, D.</td><td>4</td></tr>
+<tr><td>6</td><td>Thun</td><td>4</td></tr>
+<tr><td>6</td><td>Abegaz</td><td>4</td></tr>
+<tr><td>6</td><td>Ruttan</td><td>4</td></tr>
+<tr><td>6</td><td>Zhao</td><td>4</td></tr>
+<tr><td>6</td><td>Xie</td><td>4</td></tr>
+</table>
+      </article>
+    </section>
     <nav class="toc" aria-label="目录"><ul><li><a href="#sec-1">摘要</a></li><li><a href="#sec-2">经济转型与产业结构趋同和分化</a></li><li><a href="#sec-3">数据与测度</a></li><li><a href="#sec-4">中国各省产业结构是趋同还是分化？</a></li><li><a href="#sec-5">解释中国的产业结构趋同</a></li><li><a href="#sec-6">结论</a></li><li><a href="#sec-7">参考文献</a></li></ul></nav>
     <article>
 <h1>中国经济转型与产业重组：结构趋同还是分化？</h1>
@@ -655,5 +781,55 @@ M1001 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">�
 <p>Zhou, Y., Feng, X. &amp; Zhao, J. (2004) ‘Local Government Competition and Market Order Restructuring’, <em>Chinese Social Science</em>, pp. 56–66, (in Chinese).</p>
     </article>
   </main>
+  <script>
+    (function () {
+      var header = document.querySelector(".paper-header");
+      if (!header) return;
+      function updateOffset() {
+        document.documentElement.style.setProperty(
+          "--header-offset", header.offsetHeight + 16 + "px"
+        );
+      }
+      var metaToggle = header.querySelector(".meta-toggle");
+      var meta = document.getElementById("paper-meta");
+      if (metaToggle && meta) {
+        metaToggle.addEventListener("click", function () {
+          var open = meta.hidden;
+          meta.hidden = !open;
+          metaToggle.setAttribute("aria-expanded", String(open));
+          updateOffset();
+        });
+      }
+      updateOffset();
+      window.addEventListener("resize", updateOffset);
+      window.addEventListener("load", updateOffset);
+    })();
+  </script>
+  <script>
+    (function () {
+      var toggle = document.querySelector(".note-toggle");
+      var panel = document.getElementById("note-panel");
+      if (!toggle || !panel) return;
+      function setOpen(open, scroll) {
+        panel.hidden = !open;
+        toggle.setAttribute("aria-expanded", String(open));
+        if (open) {
+          try {
+            history.replaceState(null, "", "#note");
+          } catch (err) {}
+          if (scroll) panel.scrollIntoView({ behavior: "smooth", block: "start" });
+        } else {
+          try {
+            history.replaceState(null, "", location.pathname + location.search);
+          } catch (err) {}
+          toggle.focus();
+        }
+      }
+      toggle.addEventListener("click", function () {
+        setOpen(panel.hidden, true);
+      });
+      if (location.hash === "#note") setOpen(true, false);
+    })();
+  </script>
 </body>
 </html>

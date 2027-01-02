@@ -31,7 +31,7 @@ main {
 a { color: var(--accent); text-decoration: none; }
 a:hover { text-decoration: underline; }
 .back {
-  margin-bottom: 24px;
+  margin-bottom: 14px;
   font-size: 15px;
 }
 
@@ -57,16 +57,42 @@ a:hover { text-decoration: underline; }
   }
 }
 .paper-header {
-  margin-bottom: 36px;
-  padding-bottom: 24px;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  margin-bottom: 24px;
+  padding: 16px 0 20px;
+  background: var(--bg);
   border-bottom: 1px solid var(--border);
 }
 .original-title {
+  display: block;
+  width: 100%;
   margin: 0 0 8px;
+  padding: 0;
+  border: 0;
+  background: none;
   color: var(--muted);
+  font: inherit;
   font-size: 15px;
   line-height: 1.55;
   letter-spacing: 0.01em;
+  text-align: left;
+  cursor: pointer;
+}
+.original-title:hover,
+.original-title[aria-expanded="true"] {
+  color: var(--fg);
+}
+.original-title::after {
+  content: "▸";
+  display: inline-block;
+  margin-left: 6px;
+  font-size: 12px;
+  transition: transform 0.15s;
+}
+.original-title[aria-expanded="true"]::after {
+  transform: rotate(90deg);
 }
 .paper-meta-grid {
   display: grid;
@@ -76,22 +102,57 @@ a:hover { text-decoration: underline; }
   font-size: 14px;
   color: var(--muted);
 }
+.paper-meta-grid[hidden] {
+  display: none;
+}
 .paper-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
   margin: 16px 0 0;
   font-size: 15px;
 }
-.paper-links a {
+.paper-links a,
+.paper-links button {
   display: inline-block;
   padding: 6px 12px;
   border: 1px solid var(--border);
   border-radius: 8px;
   background: #fff;
   color: var(--fg);
+  font: inherit;
+  line-height: 1.5;
+  cursor: pointer;
 }
-.paper-links a:hover {
+.paper-links a:hover,
+.paper-links button:hover {
   border-color: var(--accent);
   color: var(--fg);
   text-decoration: none;
+}
+.paper-links .note-toggle[aria-expanded="true"] {
+  border-color: var(--accent);
+  background: var(--quote-bg);
+  color: var(--accent);
+}
+.note-panel {
+  margin: 0 0 32px;
+  scroll-margin-top: var(--header-offset, 220px);
+}
+.note-panel[hidden] {
+  display: none;
+}
+.note-title {
+  margin: 0 0 14px;
+  padding-top: 8px;
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.75rem;
+  letter-spacing: 0;
+}
+.note-article > :first-child {
+  margin-top: 0;
 }
 .toc {
   margin: 0 0 32px;
@@ -117,7 +178,7 @@ article h1 {
 }
 article h2 {
   margin: 34px 0 14px;
-  scroll-margin-top: 20px;
+  scroll-margin-top: var(--header-offset, 220px);
   padding-top: 8px;
   font-size: 1.25rem;
   font-weight: 700;
@@ -308,19 +369,104 @@ article figcaption {
     grid-template-columns: minmax(0, 1fr);
     font-size: 15px;
   }
+  .paper-header {
+    padding: 12px 0 16px;
+    margin-bottom: 20px;
+  }
 }
   </style>
 </head>
 <body>
   <main>
-    <nav class="back"><a href="../../index.html">← 返回首页</a></nav>
     <header class="paper-header">
-      <p class="original-title">Why is economic geography not an evolutionary science? Towards an evolutionary economic geography</p>
-      <div class="paper-meta-grid">
+      <nav class="back"><a href="../../index.html">← 返回首页</a></nav>
+      <button type="button" class="original-title meta-toggle" aria-expanded="false" aria-controls="paper-meta">Why is economic geography not an evolutionary science? Towards an evolutionary economic geography</button>
+      <div class="paper-meta-grid" id="paper-meta" hidden>
         <span class="meta-item"><span class="meta-label">作者：</span><span class="meta-text">Ron A. Boschma, Koen Frenken</span></span><span class="meta-item"><span class="meta-label">发表时间：</span><span class="meta-text">2006</span></span><span class="meta-item"><span class="meta-label">期刊：</span><span class="meta-text">Journal of Economic Geography</span></span><span class="meta-item"><span class="meta-label">DOI：</span><span class="meta-text">10.1093/jeg/lbi022</span></span>
       </div>
-      <p class="paper-links"><a href="paper.pdf">查看 PDF 原文</a></p>
+      <p class="paper-links"><a href="paper.pdf">查看 PDF 原文</a><button type="button" class="note-toggle" aria-expanded="false" aria-controls="note-panel">阅读笔记</button></p>
     </header>
+    <section class="note-panel" id="note-panel" aria-label="阅读笔记" hidden>
+      <h2 class="note-title">阅读笔记</h2>
+      <article class="note-article">
+<h2>正文中出现次数较多的论文</h2>
+<p>正文共识别 246 次文献引用，涉及 145 篇不同论文。下表按出现次数 ≥3 截断，共 20 篇入表，占不同论文的 13.8%，覆盖全部引用次数的 35.0%。</p>
+<table>
+<tr><th>出现次数</th><th>论文数</th><th>占不同论文比例</th><th>占全部论文出现次数比例</th><th>是否入表</th></tr>
+<tr><td>9</td><td>1</td><td>0.7%</td><td>3.7%</td><td>是</td></tr>
+<tr><td>6</td><td>2</td><td>1.4%</td><td>4.9%</td><td>是</td></tr>
+<tr><td>5</td><td>6</td><td>4.1%</td><td>12.2%</td><td>是</td></tr>
+<tr><td>4</td><td>2</td><td>1.4%</td><td>3.3%</td><td>是</td></tr>
+<tr><td>3</td><td>9</td><td>6.2%</td><td>11.0%</td><td>是</td></tr>
+<tr><td>2</td><td>35</td><td>24.1%</td><td>28.5%</td><td>否</td></tr>
+<tr><td>1</td><td>90</td><td>62.1%</td><td>36.6%</td><td>否</td></tr>
+</table>
+<table>
+<tr><th>排名</th><th>论文</th><th>出现次数</th></tr>
+<tr><td>1</td><td>Nelson and Winter (1982)</td><td>9</td></tr>
+<tr><td>2</td><td>Martin (2003)</td><td>6</td></tr>
+<tr><td>2</td><td>Klepper (2002a)</td><td>6</td></tr>
+<tr><td>4</td><td>Martin (1999)</td><td>5</td></tr>
+<tr><td>4</td><td>Arthur (1987)</td><td>5</td></tr>
+<tr><td>4</td><td>Breschi and Lissoni (2003)</td><td>5</td></tr>
+<tr><td>4</td><td>Gertler (1997)</td><td>5</td></tr>
+<tr><td>4</td><td>Castells (1996)</td><td>5</td></tr>
+<tr><td>4</td><td>Krugman (1991a)</td><td>5</td></tr>
+<tr><td>10</td><td>Amin and Thrift (2000)</td><td>4</td></tr>
+<tr><td>10</td><td>Martin (2000)</td><td>4</td></tr>
+<tr><td>12</td><td>Scott (2004)</td><td>3</td></tr>
+<tr><td>12</td><td>Arthur (1990)</td><td>3</td></tr>
+<tr><td>12</td><td>Brenner (2004)</td><td>3</td></tr>
+<tr><td>12</td><td>Hodgson (1998)</td><td>3</td></tr>
+<tr><td>12</td><td>Bottazzi et al. (2002)</td><td>3</td></tr>
+<tr><td>12</td><td>Giuliani and Bell (2005)</td><td>3</td></tr>
+<tr><td>12</td><td>Barabasi and Albert (1999)</td><td>3</td></tr>
+<tr><td>12</td><td>Guimera and Amaral (2004)</td><td>3</td></tr>
+<tr><td>12</td><td>Barrat et al. (2005)</td><td>3</td></tr>
+</table>
+<h2>正文中出现次数较多的作者</h2>
+<p>正文共出现 138 位不同作者，作者出现合计 327 次。下表按出现次数 ≥4 截断，共 22 位入表，占不同作者的 15.9%，覆盖全部作者出现次数的 46.5%。</p>
+<table>
+<tr><th>出现次数</th><th>作者数</th><th>占不同作者比例</th><th>占全部作者出现次数比例</th><th>是否入表</th></tr>
+<tr><td>18</td><td>1</td><td>0.7%</td><td>5.5%</td><td>是</td></tr>
+<tr><td>14</td><td>1</td><td>0.7%</td><td>4.3%</td><td>是</td></tr>
+<tr><td>10</td><td>1</td><td>0.7%</td><td>3.1%</td><td>是</td></tr>
+<tr><td>9</td><td>4</td><td>2.9%</td><td>11.0%</td><td>是</td></tr>
+<tr><td>8</td><td>1</td><td>0.7%</td><td>2.4%</td><td>是</td></tr>
+<tr><td>6</td><td>2</td><td>1.4%</td><td>3.7%</td><td>是</td></tr>
+<tr><td>5</td><td>6</td><td>4.3%</td><td>9.2%</td><td>是</td></tr>
+<tr><td>4</td><td>6</td><td>4.3%</td><td>7.3%</td><td>是</td></tr>
+<tr><td>3</td><td>16</td><td>11.6%</td><td>14.7%</td><td>否</td></tr>
+<tr><td>2</td><td>27</td><td>19.6%</td><td>16.5%</td><td>否</td></tr>
+<tr><td>1</td><td>73</td><td>52.9%</td><td>22.3%</td><td>否</td></tr>
+</table>
+<table>
+<tr><th>排名</th><th>作者</th><th>出现次数</th></tr>
+<tr><td>1</td><td>Martin</td><td>18</td></tr>
+<tr><td>2</td><td>Nelson</td><td>14</td></tr>
+<tr><td>3</td><td>Winter</td><td>10</td></tr>
+<tr><td>4</td><td>Boschma</td><td>9</td></tr>
+<tr><td>4</td><td>Arthur</td><td>9</td></tr>
+<tr><td>4</td><td>Breschi</td><td>9</td></tr>
+<tr><td>4</td><td>Klepper</td><td>9</td></tr>
+<tr><td>8</td><td>Lissoni</td><td>8</td></tr>
+<tr><td>9</td><td>Cooke</td><td>6</td></tr>
+<tr><td>9</td><td>Hodgson</td><td>6</td></tr>
+<tr><td>11</td><td>Amin</td><td>5</td></tr>
+<tr><td>11</td><td>Thrift</td><td>5</td></tr>
+<tr><td>11</td><td>Gertler</td><td>5</td></tr>
+<tr><td>11</td><td>Giuliani</td><td>5</td></tr>
+<tr><td>11</td><td>Castells</td><td>5</td></tr>
+<tr><td>11</td><td>Krugman</td><td>5</td></tr>
+<tr><td>17</td><td>Maskell</td><td>4</td></tr>
+<tr><td>17</td><td>Simon</td><td>4</td></tr>
+<tr><td>17</td><td>Bottazzi</td><td>4</td></tr>
+<tr><td>17</td><td>Barabasi</td><td>4</td></tr>
+<tr><td>17</td><td>Albert</td><td>4</td></tr>
+<tr><td>17</td><td>Andersson</td><td>4</td></tr>
+</table>
+      </article>
+    </section>
     <nav class="toc" aria-label="目录"><ul><li><a href="#sec-1">摘要</a></li><li><a href="#sec-2">1. 引言</a></li><li><a href="#sec-3">2. 经济地理学中的方法论之争</a></li><li><a href="#sec-4">3. 经济地理学中的三个关键议题</a></li><li><a href="#sec-5">4. 新古典经济地理学与演化经济地理学的交汇处</a></li><li><a href="#sec-6">5. 制度经济地理学与演化经济地理学的交汇处</a></li><li><a href="#sec-7">6. 迈向演化经济地理学</a></li><li><a href="#sec-8">注释</a></li><li><a href="#sec-9">参考文献</a></li></ul></nav>
     <article>
 <h1>为什么经济地理学不是一门演化科学？迈向演化经济地理学</h1>
@@ -662,5 +808,55 @@ article figcaption {
 <p>Zysman, J. (1994) How institutions create historically rooted trajectories of growth. <em>Industrial and Corporate Change</em>, 3: 243–283.</p>
     </article>
   </main>
+  <script>
+    (function () {
+      var header = document.querySelector(".paper-header");
+      if (!header) return;
+      function updateOffset() {
+        document.documentElement.style.setProperty(
+          "--header-offset", header.offsetHeight + 16 + "px"
+        );
+      }
+      var metaToggle = header.querySelector(".meta-toggle");
+      var meta = document.getElementById("paper-meta");
+      if (metaToggle && meta) {
+        metaToggle.addEventListener("click", function () {
+          var open = meta.hidden;
+          meta.hidden = !open;
+          metaToggle.setAttribute("aria-expanded", String(open));
+          updateOffset();
+        });
+      }
+      updateOffset();
+      window.addEventListener("resize", updateOffset);
+      window.addEventListener("load", updateOffset);
+    })();
+  </script>
+  <script>
+    (function () {
+      var toggle = document.querySelector(".note-toggle");
+      var panel = document.getElementById("note-panel");
+      if (!toggle || !panel) return;
+      function setOpen(open, scroll) {
+        panel.hidden = !open;
+        toggle.setAttribute("aria-expanded", String(open));
+        if (open) {
+          try {
+            history.replaceState(null, "", "#note");
+          } catch (err) {}
+          if (scroll) panel.scrollIntoView({ behavior: "smooth", block: "start" });
+        } else {
+          try {
+            history.replaceState(null, "", location.pathname + location.search);
+          } catch (err) {}
+          toggle.focus();
+        }
+      }
+      toggle.addEventListener("click", function () {
+        setOpen(panel.hidden, true);
+      });
+      if (location.hash === "#note") setOpen(true, false);
+    })();
+  </script>
 </body>
 </html>

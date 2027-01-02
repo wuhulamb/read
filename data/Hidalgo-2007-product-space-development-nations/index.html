@@ -32,7 +32,7 @@ main {
 a { color: var(--accent); text-decoration: none; }
 a:hover { text-decoration: underline; }
 .back {
-  margin-bottom: 24px;
+  margin-bottom: 14px;
   font-size: 15px;
 }
 
@@ -58,16 +58,42 @@ a:hover { text-decoration: underline; }
   }
 }
 .paper-header {
-  margin-bottom: 36px;
-  padding-bottom: 24px;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  margin-bottom: 24px;
+  padding: 16px 0 20px;
+  background: var(--bg);
   border-bottom: 1px solid var(--border);
 }
 .original-title {
+  display: block;
+  width: 100%;
   margin: 0 0 8px;
+  padding: 0;
+  border: 0;
+  background: none;
   color: var(--muted);
+  font: inherit;
   font-size: 15px;
   line-height: 1.55;
   letter-spacing: 0.01em;
+  text-align: left;
+  cursor: pointer;
+}
+.original-title:hover,
+.original-title[aria-expanded="true"] {
+  color: var(--fg);
+}
+.original-title::after {
+  content: "▸";
+  display: inline-block;
+  margin-left: 6px;
+  font-size: 12px;
+  transition: transform 0.15s;
+}
+.original-title[aria-expanded="true"]::after {
+  transform: rotate(90deg);
 }
 .paper-meta-grid {
   display: grid;
@@ -77,22 +103,57 @@ a:hover { text-decoration: underline; }
   font-size: 14px;
   color: var(--muted);
 }
+.paper-meta-grid[hidden] {
+  display: none;
+}
 .paper-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
   margin: 16px 0 0;
   font-size: 15px;
 }
-.paper-links a {
+.paper-links a,
+.paper-links button {
   display: inline-block;
   padding: 6px 12px;
   border: 1px solid var(--border);
   border-radius: 8px;
   background: #fff;
   color: var(--fg);
+  font: inherit;
+  line-height: 1.5;
+  cursor: pointer;
 }
-.paper-links a:hover {
+.paper-links a:hover,
+.paper-links button:hover {
   border-color: var(--accent);
   color: var(--fg);
   text-decoration: none;
+}
+.paper-links .note-toggle[aria-expanded="true"] {
+  border-color: var(--accent);
+  background: var(--quote-bg);
+  color: var(--accent);
+}
+.note-panel {
+  margin: 0 0 32px;
+  scroll-margin-top: var(--header-offset, 220px);
+}
+.note-panel[hidden] {
+  display: none;
+}
+.note-title {
+  margin: 0 0 14px;
+  padding-top: 8px;
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.75rem;
+  letter-spacing: 0;
+}
+.note-article > :first-child {
+  margin-top: 0;
 }
 .toc {
   margin: 0 0 32px;
@@ -118,7 +179,7 @@ article h1 {
 }
 article h2 {
   margin: 34px 0 14px;
-  scroll-margin-top: 20px;
+  scroll-margin-top: var(--header-offset, 220px);
   padding-top: 8px;
   font-size: 1.25rem;
   font-weight: 700;
@@ -309,19 +370,69 @@ article figcaption {
     grid-template-columns: minmax(0, 1fr);
     font-size: 15px;
   }
+  .paper-header {
+    padding: 12px 0 16px;
+    margin-bottom: 20px;
+  }
 }
   </style>
 </head>
 <body>
   <main>
-    <nav class="back"><a href="../../index.html">← 返回首页</a></nav>
     <header class="paper-header">
-      <p class="original-title">The Product Space Conditions the Development of Nations</p>
-      <div class="paper-meta-grid">
+      <nav class="back"><a href="../../index.html">← 返回首页</a></nav>
+      <button type="button" class="original-title meta-toggle" aria-expanded="false" aria-controls="paper-meta">The Product Space Conditions the Development of Nations</button>
+      <div class="paper-meta-grid" id="paper-meta" hidden>
         <span class="meta-item"><span class="meta-label">作者：</span><span class="meta-text">C. A. Hidalgo, B. Klinger, A.-L. Barabási, R. Hausmann</span></span><span class="meta-item"><span class="meta-label">发表时间：</span><span class="meta-text">2007</span></span><span class="meta-item"><span class="meta-label">期刊：</span><span class="meta-text">Science</span></span><span class="meta-item"><span class="meta-label">DOI：</span><span class="meta-text">10.1126/science.1144581</span></span>
       </div>
-      <p class="paper-links"><a href="paper.pdf">查看 PDF 原文</a></p>
+      <p class="paper-links"><a href="paper.pdf">查看 PDF 原文</a><button type="button" class="note-toggle" aria-expanded="false" aria-controls="note-panel">阅读笔记</button></p>
     </header>
+    <section class="note-panel" id="note-panel" aria-label="阅读笔记" hidden>
+      <h2 class="note-title">阅读笔记</h2>
+      <article class="note-article">
+<h2>正文中出现次数较多的论文</h2>
+<p>正文共识别 29 次文献引用，涉及 24 篇不同论文。下表按出现次数 ≥2 截断，共 5 篇入表，占不同论文的 20.8%，覆盖全部引用次数的 34.5%。</p>
+<table>
+<tr><th>出现次数</th><th>论文数</th><th>占不同论文比例</th><th>占全部论文出现次数比例</th><th>是否入表</th></tr>
+<tr><td>2</td><td>5</td><td>20.8%</td><td>34.5%</td><td>是</td></tr>
+<tr><td>1</td><td>19</td><td>79.2%</td><td>65.5%</td><td>否</td></tr>
+</table>
+<table>
+<tr><th>排名</th><th>论文</th><th>出现次数</th></tr>
+<tr><td>1</td><td>Grossman and Helpman (1991)</td><td>2</td></tr>
+<tr><td>1</td><td>Leamer (1984)</td><td>2</td></tr>
+<tr><td>1</td><td>Rodrik, Subramanian and Trebbi (2002)</td><td>2</td></tr>
+<tr><td>1</td><td>Acemoglu, Johnson and Robinson (2001)</td><td>2</td></tr>
+<tr><td>1</td><td>Hausmann, Hwang and Rodrik (2006)</td><td>2</td></tr>
+</table>
+<h2>正文中出现次数较多的作者</h2>
+<p>正文共出现 49 位不同作者，作者出现合计 66 次。下表按出现次数 ≥2 截断，共 15 位入表，占不同作者的 30.6%，覆盖全部作者出现次数的 48.5%。</p>
+<table>
+<tr><th>出现次数</th><th>作者数</th><th>占不同作者比例</th><th>占全部作者出现次数比例</th><th>是否入表</th></tr>
+<tr><td>4</td><td>1</td><td>2.0%</td><td>6.1%</td><td>是</td></tr>
+<tr><td>2</td><td>14</td><td>28.6%</td><td>42.4%</td><td>是</td></tr>
+<tr><td>1</td><td>34</td><td>69.4%</td><td>51.5%</td><td>否</td></tr>
+</table>
+<table>
+<tr><th>排名</th><th>作者</th><th>出现次数</th></tr>
+<tr><td>1</td><td>Rodrik</td><td>4</td></tr>
+<tr><td>2</td><td>Grossman</td><td>2</td></tr>
+<tr><td>2</td><td>Helpman</td><td>2</td></tr>
+<tr><td>2</td><td>Leamer</td><td>2</td></tr>
+<tr><td>2</td><td>Subramanian</td><td>2</td></tr>
+<tr><td>2</td><td>Trebbi</td><td>2</td></tr>
+<tr><td>2</td><td>Acemoglu</td><td>2</td></tr>
+<tr><td>2</td><td>Johnson</td><td>2</td></tr>
+<tr><td>2</td><td>Robinson</td><td>2</td></tr>
+<tr><td>2</td><td>Barabási</td><td>2</td></tr>
+<tr><td>2</td><td>Caldarelli</td><td>2</td></tr>
+<tr><td>2</td><td>Garlaschelli</td><td>2</td></tr>
+<tr><td>2</td><td>Loffredo</td><td>2</td></tr>
+<tr><td>2</td><td>Hausmann</td><td>2</td></tr>
+<tr><td>2</td><td>Hwang</td><td>2</td></tr>
+</table>
+      </article>
+    </section>
     <nav class="toc" aria-label="目录"><ul><li><a href="#sec-1">摘要</a></li><li><a href="#sec-2">参考文献与注释</a></li></ul></nav>
     <article>
 <h1>产品空间决定国家的发展</h1>
@@ -376,5 +487,55 @@ article figcaption {
 <ol><li>A. Hirschman, <em>The Strategy of Economic Development</em> (Yale Univ. Press, New Haven, CT, 1958).</li><li>P. Rosenstein-Rodan, <em>Econ. J.</em> 53, 202 (1943).</li><li>K. Matsuyama, <em>J. Econ. Theory</em> 58, 317 (1992).</li><li>E. Heckscher, B. Ohlin, <em>Heckscher-Ohlin Trade Theory</em>, H. Flam, M. Flanders, Eds. (MIT Press, Cambridge, MA, 1991).</li><li>P. Romer, <em>J. Polit. Econ.</em> 94, 5 (1986).</li><li>P. Aghion, P. Howitt, <em>Econometrica</em> 60, 2 (1992).</li><li>G. Grossman, E. Helpman, <em>Rev. Econ. Stud.</em> 58, 1 (1991).</li><li>E. Leamer, <em>Sources of Comparative Advantage: Theory and Evidence</em> (MIT Press, Cambridge, MA, 1984).</li><li>S. Lall, <em>Oxf. Dev. Stud.</em> 28, 337 (2000).</li><li>R. Caballero, A. Jaffe, <em>NBER Macroeconom. Ann.</em> 8, 15 (1993).</li><li>E. Dietzenbacher, M. Lahr, <em>Input-Output Analysis: Frontiers and Extensions</em> (Palgrave, New York, 2001).</li><li>D. Rodrik, A. Subramanian, F. Trebbi, <em>NBER Work. Pap.</em> 9305 (2002).</li><li>D. Acemoglu, S. Johnson, J. A. Robinson, <em>Am. Econ. Rev.</em> 91, 1369 (2001).</li><li>我们使用 Balassa 对显性比较优势的定义（25）（材料与方法）。</li><li>因为一个国家的出口就是另一个国家的进口，国家统计可以按这种方式进行核对，未报告国家的缺失数据也可以得到补全。</li><li>R. R. Feenstra, H. D. Lipsey, A. Ma, H. Mo, <em>NBER Work. Pap.</em> 11040 (2005).</li><li>E. Ravasz, A. L. Somera, D. A. Mongru, Z. N. Oltvai, A.-L. Barabási, <em>Science</em> 297, 1551 (2002).</li><li>G. Palla, I. Derenyi, I. Frakas, T. Vicsek, <em>Nature</em> 435, 814 (2005).</li><li>关于网络的良好入门介绍见（26, 27）。</li><li>这里展示的网络表示由 1998—2000 年时期确定的产品空间结构。将产品空间视为固定是一个很好的初步近似，因为网络的动态比国家的动态慢得多。该网络中所有现存连接的邻近度与 1990 年和 1985 年同一网络所得结果之间的皮尔逊相关系数（PCC）分别为 0.69 和 0.66（SOM 正文）。这表明，尽管网络随时间变化，但 15 年之后，过去连接的强度仍在相当程度上预测当前连接的强度。</li><li>另一种研究贸易关系网络的方法由（28–30）开展。</li><li>我们用邻近度的排名而不是邻近度本身重复了同样的练习，以评估重要的是绝对邻近度还是相对邻近度。我们发现绝对距离似乎最重要。尽管转型概率随邻近度线性增加，但它们随排名按幂律衰减。此外，对于产品空间较稀疏部分的产品，排名效应更强，而这些地方的转型也更不频繁。因此，连接密集的产品可以通过比连接稀疏产品更多的路径发展 RCA，这表明绝对邻近度的重要性。</li><li>我们遵循 Hausmann、Hwang 和 Rodrik（31）开发的方法，该方法用在某产品上具有 RCA 的国家的 GDP 人均值加权计算该产品的 PRODY。</li><li>J. Gallup, J. Sachs, A. Mellinger, <em>Int. Reg. Sci. Rev.</em> 22, 179 (1999).</li><li>B. Balassa, <em>Rev. Econ. Stat.</em> 68, 315 (1986).</li><li>R. A. Barabási, <em>Rev. Mod. Phys.</em> 74, 47 (2002).</li><li>G. Caldarelli, <em>Scale-Free Networks: Complex Webs in Nature and Technology</em> (Oxford Univ. Press, Oxford, 2007).</li><li>M. A. Serrano, M. Boguña, <em>Phys. Rev. E</em> 68, 015101 (2003).</li><li>D. Garlaschelli, M. I. Loffredo, <em>Phys. Rev. Lett.</em> 93, 188701 (2004).</li><li>D. Garlaschelli, T. Di Matteo, T. Aste, G. Caldarelli, M. I. Loffredo, http://arxiv.org/abs/physics/0701030.</li><li>R. Hausmann, J. Hwang, D. Rodrik, <em>NBER Work. Pap.</em> 11905 (2006).</li><li>我们感谢以下人士提出宝贵意见：P. Aghion、L. Alfaro、O. Blanchard、R. Caballero、O. Galor、E. Helpman、A. Khwaja、J. Lahey、R. Lawrence、D. Lederman、L. Pritchett、R. Rigobon、D. Rodrik、A. Rodriguez-Clare、C. Sabel、E. Stein、F. Sturzenegger 和 D. Weil。C.A.H. 感谢圣母大学凯洛格研究所的支持。C.A.H. 和 A.-L.B. 感谢 NSF 资助 ITR DMR-0426737 和 IIS-0513650，以及詹姆斯·麦克唐纳基金会资助 220020084。</li></ol>
     </article>
   </main>
+  <script>
+    (function () {
+      var header = document.querySelector(".paper-header");
+      if (!header) return;
+      function updateOffset() {
+        document.documentElement.style.setProperty(
+          "--header-offset", header.offsetHeight + 16 + "px"
+        );
+      }
+      var metaToggle = header.querySelector(".meta-toggle");
+      var meta = document.getElementById("paper-meta");
+      if (metaToggle && meta) {
+        metaToggle.addEventListener("click", function () {
+          var open = meta.hidden;
+          meta.hidden = !open;
+          metaToggle.setAttribute("aria-expanded", String(open));
+          updateOffset();
+        });
+      }
+      updateOffset();
+      window.addEventListener("resize", updateOffset);
+      window.addEventListener("load", updateOffset);
+    })();
+  </script>
+  <script>
+    (function () {
+      var toggle = document.querySelector(".note-toggle");
+      var panel = document.getElementById("note-panel");
+      if (!toggle || !panel) return;
+      function setOpen(open, scroll) {
+        panel.hidden = !open;
+        toggle.setAttribute("aria-expanded", String(open));
+        if (open) {
+          try {
+            history.replaceState(null, "", "#note");
+          } catch (err) {}
+          if (scroll) panel.scrollIntoView({ behavior: "smooth", block: "start" });
+        } else {
+          try {
+            history.replaceState(null, "", location.pathname + location.search);
+          } catch (err) {}
+          toggle.focus();
+        }
+      }
+      toggle.addEventListener("click", function () {
+        setOpen(panel.hidden, true);
+      });
+      if (location.hash === "#note") setOpen(true, false);
+    })();
+  </script>
 </body>
 </html>
