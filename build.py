@@ -4,7 +4,7 @@
 目录约定：
     data/<literature>/meta.json   文献元数据
     data/<literature>/paper.md    中文译稿（Markdown）
-    data/<literature>/note.md     阅读笔记（Markdown，可选）
+    data/<literature>/stats.md    引用统计（Markdown，可选）
     data/<literature>/paper.pdf   论文原文（可选）
     data/<literature>/index.html  生成的阅读页面
 
@@ -241,27 +241,19 @@ ARTICLE_CSS = """
   color: var(--fg);
   text-decoration: none;
 }
-.paper-links .note-toggle[aria-expanded="true"] {
+.paper-links .stats-toggle[aria-expanded="true"] {
   border-color: var(--accent);
   background: var(--quote-bg);
   color: var(--accent);
 }
-.note-panel {
+.stats-panel {
   margin: 0 0 32px;
   scroll-margin-top: var(--header-offset, 220px);
 }
-.note-panel[hidden] {
+.stats-panel[hidden] {
   display: none;
 }
-.note-title {
-  margin: 0 0 14px;
-  padding-top: 8px;
-  font-size: 1.25rem;
-  font-weight: 700;
-  line-height: 1.75rem;
-  letter-spacing: 0;
-}
-.note-article > :first-child {
+.stats-article > :first-child {
   margin-top: 0;
 }
 .toc {
@@ -858,11 +850,11 @@ def add_toc(body_html: str) -> tuple[str, str]:
 def article_page(meta: dict, body_html: str, root_rel: str, literature_dir: Path) -> str:
     body_html, toc_html = add_toc(body_html)
 
-    note_path = literature_dir / "note.md"
-    note_html = ""
-    note_button = ""
-    note_panel = ""
-    note_script = ""
+    stats_path = literature_dir / "stats.md"
+    stats_html = ""
+    stats_button = ""
+    stats_panel = ""
+    stats_script = ""
     header_script = '''  <script>
     (function () {
       var header = document.querySelector(".paper-header");
@@ -888,31 +880,30 @@ def article_page(meta: dict, body_html: str, root_rel: str, literature_dir: Path
     })();
   </script>
 '''
-    if note_path.exists():
-        note_body = markdown_to_html(note_path.read_text(encoding="utf-8"))
-        note_html = note_body
-        note_button = (
-            '<button type="button" class="note-toggle" '
-            'aria-expanded="false" aria-controls="note-panel">阅读笔记</button>'
+    if stats_path.exists():
+        stats_body = markdown_to_html(stats_path.read_text(encoding="utf-8"))
+        stats_html = stats_body
+        stats_button = (
+            '<button type="button" class="stats-toggle" '
+            'aria-expanded="false" aria-controls="stats-panel">引用统计</button>'
         )
-        note_panel = f"""    <section class="note-panel" id="note-panel" aria-label="阅读笔记" hidden>
-      <h2 class="note-title">阅读笔记</h2>
-      <article class="note-article">
-{note_body}
+        stats_panel = f"""    <section class="stats-panel" id="stats-panel" aria-label="引用统计" hidden>
+      <article class="stats-article">
+{stats_body}
       </article>
     </section>
 """
-        note_script = '''  <script>
+        stats_script = '''  <script>
     (function () {
-      var toggle = document.querySelector(".note-toggle");
-      var panel = document.getElementById("note-panel");
+      var toggle = document.querySelector(".stats-toggle");
+      var panel = document.getElementById("stats-panel");
       if (!toggle || !panel) return;
       function setOpen(open, scroll) {
         panel.hidden = !open;
         toggle.setAttribute("aria-expanded", String(open));
         if (open) {
           try {
-            history.replaceState(null, "", "#note");
+            history.replaceState(null, "", "#stats");
           } catch (err) {}
           if (scroll) panel.scrollIntoView({ behavior: "smooth", block: "start" });
         } else {
@@ -925,13 +916,13 @@ def article_page(meta: dict, body_html: str, root_rel: str, literature_dir: Path
       toggle.addEventListener("click", function () {
         setOpen(panel.hidden, true);
       });
-      if (location.hash === "#note") setOpen(true, false);
+      if (location.hash === "#stats") setOpen(true, false);
     })();
   </script>
 '''
 
     katex_css = ""
-    if 'class="katex"' in body_html + note_html:
+    if 'class="katex"' in body_html + stats_html:
         katex_css = (
             f'  <link rel="stylesheet" '
             f'href="{html.escape(root_rel)}assets/katex/katex.min.css">\n'
@@ -948,8 +939,8 @@ def article_page(meta: dict, body_html: str, root_rel: str, literature_dir: Path
     links = []
     if (literature_dir / "paper.pdf").exists():
         links.append('<a href="paper.pdf">查看 PDF 原文</a>')
-    if note_button:
-        links.append(note_button)
+    if stats_button:
+        links.append(stats_button)
     links_html = (
         f'      <p class="paper-links">{"".join(links)}</p>\n' if links else ""
     )
@@ -974,12 +965,12 @@ def article_page(meta: dict, body_html: str, root_rel: str, literature_dir: Path
         {meta_html}
       </div>
 {links_html}    </header>
-{note_panel}    {toc_html}
+{stats_panel}    {toc_html}
     <article>
 {body_html}
     </article>
   </main>
-{header_script}{note_script}</body>
+{header_script}{stats_script}</body>
 </html>
 """
 

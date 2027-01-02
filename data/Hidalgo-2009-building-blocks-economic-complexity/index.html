@@ -132,27 +132,19 @@ a:hover { text-decoration: underline; }
   color: var(--fg);
   text-decoration: none;
 }
-.paper-links .note-toggle[aria-expanded="true"] {
+.paper-links .stats-toggle[aria-expanded="true"] {
   border-color: var(--accent);
   background: var(--quote-bg);
   color: var(--accent);
 }
-.note-panel {
+.stats-panel {
   margin: 0 0 32px;
   scroll-margin-top: var(--header-offset, 220px);
 }
-.note-panel[hidden] {
+.stats-panel[hidden] {
   display: none;
 }
-.note-title {
-  margin: 0 0 14px;
-  padding-top: 8px;
-  font-size: 1.25rem;
-  font-weight: 700;
-  line-height: 1.75rem;
-  letter-spacing: 0;
-}
-.note-article > :first-child {
+.stats-article > :first-child {
   margin-top: 0;
 }
 .toc {
@@ -385,11 +377,10 @@ article figcaption {
       <div class="paper-meta-grid" id="paper-meta" hidden>
         <span class="meta-item"><span class="meta-label">作者：</span><span class="meta-text">César A. Hidalgo, Ricardo Hausmann</span></span><span class="meta-item"><span class="meta-label">发表时间：</span><span class="meta-text">2009</span></span><span class="meta-item"><span class="meta-label">期刊：</span><span class="meta-text">Proceedings of the National Academy of Sciences</span></span><span class="meta-item"><span class="meta-label">DOI：</span><span class="meta-text">10.1073/pnas.0900943106</span></span>
       </div>
-      <p class="paper-links"><a href="paper.pdf">查看 PDF 原文</a><button type="button" class="note-toggle" aria-expanded="false" aria-controls="note-panel">阅读笔记</button></p>
+      <p class="paper-links"><a href="paper.pdf">查看 PDF 原文</a><button type="button" class="stats-toggle" aria-expanded="false" aria-controls="stats-panel">引用统计</button></p>
     </header>
-    <section class="note-panel" id="note-panel" aria-label="阅读笔记" hidden>
-      <h2 class="note-title">阅读笔记</h2>
-      <article class="note-article">
+    <section class="stats-panel" id="stats-panel" aria-label="引用统计" hidden>
+      <article class="stats-article">
 <h2>正文中出现次数较多的论文</h2>
 <p>正文共识别 24 次文献引用，涉及 18 篇不同论文。下表按出现次数 ≥2 截断，共 5 篇入表，占不同论文的 27.8%，覆盖全部引用次数的 45.8%。</p>
 <table>
@@ -575,15 +566,15 @@ c-16-25.333-24-45-24-59z"/></svg></span></span></span></span></span></span></spa
   </script>
   <script>
     (function () {
-      var toggle = document.querySelector(".note-toggle");
-      var panel = document.getElementById("note-panel");
+      var toggle = document.querySelector(".stats-toggle");
+      var panel = document.getElementById("stats-panel");
       if (!toggle || !panel) return;
       function setOpen(open, scroll) {
         panel.hidden = !open;
         toggle.setAttribute("aria-expanded", String(open));
         if (open) {
           try {
-            history.replaceState(null, "", "#note");
+            history.replaceState(null, "", "#stats");
           } catch (err) {}
           if (scroll) panel.scrollIntoView({ behavior: "smooth", block: "start" });
         } else {
@@ -596,7 +587,7 @@ c-16-25.333-24-45-24-59z"/></svg></span></span></span></span></span></span></spa
       toggle.addEventListener("click", function () {
         setOpen(panel.hidden, true);
       });
-      if (location.hash === "#note") setOpen(true, false);
+      if (location.hash === "#stats") setOpen(true, false);
     })();
   </script>
 </body>

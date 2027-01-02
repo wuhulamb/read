@@ -52,10 +52,12 @@ data/Boschma-2006-evolutionary-economic-geography
    ```
    生成 `data/<literature>/index.html` 和根目录 `index.html`。
 
-## 阅读笔记（可选）
+## 引用统计（可选）
 
-- 如需为论文记录笔记，可在 `data/<literature>/` 下添加 `note.md`。
-- 修改或添加 `note.md` 后，重新运行 `python3 build.py` 生成页面。
+- 如需为论文记录引用统计，可在 `data/<literature>/` 下添加 `stats.md`。
+- `stats.md` 用于记录正文中论文与作者的出现次数统计。
+- 统计作者信息时，如遇到同名作者或作者缩写不确定的情况，应使用 Crossref 等网站核实实际作者信息。
+- 修改或添加 `stats.md` 后，重新运行 `python3 build.py` 生成页面。
 
 ## 注意事项
 
