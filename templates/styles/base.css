@@ -1,0 +1,51 @@
+:root {
+  --accent: #a31f34;
+  --fg: #24212b;
+  --muted: #6a6570;
+  --border: #e6e2ea;
+  --bg: #faf9fb;
+  --code-bg: #f7f2f3;
+  --quote-bg: #fbf4f5;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 64px 24px;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: system-ui, "PingFang SC", "Noto Sans CJK SC", "Source Han Sans SC", sans-serif;
+  line-height: 1.6;
+}
+main {
+  max-width: 760px;
+  margin: 0 auto;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.back {
+  margin-bottom: 14px;
+  font-size: 15px;
+}
+
+.meta-item {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  min-width: 0;
+  max-width: 100%;
+}
+.meta-label {
+  flex: none;
+  color: var(--muted);
+}
+.meta-text {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 640px) {
+  body {
+    padding: 40px 20px;
+  }
+}

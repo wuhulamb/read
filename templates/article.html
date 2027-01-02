@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>$page_title</title>
+$katex_css  <style>
+$styles
+  </style>
+</head>
+<body>
+  <main>
+    <header class="paper-header">
+      <nav class="back"><a href="${root_rel}index.html">← 返回首页</a></nav>
+      <button type="button" class="original-title meta-toggle" aria-expanded="false" aria-controls="paper-meta">$original_title</button>
+      <div class="paper-meta-grid" id="paper-meta" hidden>
+        $meta_html
+      </div>
+$links_html    </header>
+$panels    $toc_html
+    <article>
+$body_html
+    </article>
+  </main>
+$scripts</body>
+</html>

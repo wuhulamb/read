@@ -11,6 +11,7 @@ data/
     ├── paper.pdf        # 论文原文
     ├── paper.md         # 中文稿件
     ├── stats.md         # 引用统计（可选）
+    ├── note.md          # 阅读笔记（可选）
     ├── figure-1.png     # 从论文原图中裁切的插图（按需）
     └── index.html       # 生成页面，勿手工编辑
 ```

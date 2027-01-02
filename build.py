@@ -5,12 +5,14 @@
     data/<literature>/meta.json   文献元数据
     data/<literature>/paper.md    中文译稿（Markdown）
     data/<literature>/stats.md    引用统计（Markdown，可选）
+    data/<literature>/note.md     阅读笔记（Markdown，可选）
     data/<literature>/paper.pdf   论文原文（可选）
     data/<literature>/index.html  生成的阅读页面
 
 根目录 index.html 也由本脚本生成，卡片显示：
 论文原文标题、作者、发表时间、发表期刊，并按 imported_at 倒序排列。
 
+前端样式、HTML 模板与脚本位于 templates/ 目录。
 Python 脚本本身只依赖标准库；渲染含数学公式的论文时，构建阶段会调用 Node.js + KaTeX。
 用法（在项目根目录执行）：
     python3 build.py
@@ -24,459 +26,30 @@ import re
 import subprocess
 from functools import lru_cache
 from pathlib import Path
+from string import Template
 
 ROOT = Path(__file__).resolve().parent
 DATA = ROOT / "data"
 KATEX_SCRIPT = ROOT / "render_math.js"
+TEMPLATES = ROOT / "templates"
 
-BASE_CSS = """
-:root {
-  --accent: #a31f34;
-  --fg: #24212b;
-  --muted: #6a6570;
-  --border: #e6e2ea;
-  --bg: #faf9fb;
-  --code-bg: #f7f2f3;
-  --quote-bg: #fbf4f5;
-}
-* { box-sizing: border-box; }
-body {
-  margin: 0;
-  min-height: 100vh;
-  padding: 64px 24px;
-  background: var(--bg);
-  color: var(--fg);
-  font-family: system-ui, "PingFang SC", "Noto Sans CJK SC", "Source Han Sans SC", sans-serif;
-  line-height: 1.6;
-}
-main {
-  max-width: 760px;
-  margin: 0 auto;
-}
-a { color: var(--accent); text-decoration: none; }
-a:hover { text-decoration: underline; }
-.back {
-  margin-bottom: 14px;
-  font-size: 15px;
-}
+@lru_cache(maxsize=None)
+def read_template(relative_path: str) -> str:
+    return (TEMPLATES / relative_path).read_text(encoding="utf-8")
 
-.meta-item {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 4px;
-  min-width: 0;
-  max-width: 100%;
-}
-.meta-label {
-  flex: none;
-  color: var(--muted);
-}
-.meta-text {
-  min-width: 0;
-  overflow-wrap: anywhere;
-}
 
-@media (max-width: 640px) {
-  body {
-    padding: 40px 20px;
-  }
-}
-"""
+def render_template(relative_path: str, **values: str) -> str:
+    return Template(read_template(relative_path)).substitute(values)
 
-HOME_CSS = """
-header {
-  margin-bottom: 40px;
-}
-h1 {
-  margin: 0;
-  font-size: 32px;
-  letter-spacing: 0.02em;
-}
-.sessions {
-  display: grid;
-  gap: 16px;
-}
-a.session {
-  display: flex;
-  align-items: flex-start;
-  gap: 20px;
-  padding: 20px 24px;
-  background: #fff;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  color: inherit;
-  text-decoration: none;
-  transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s;
-}
-a.session:hover {
-  border-color: var(--accent);
-  box-shadow: 0 6px 20px rgba(163, 31, 52, 0.08);
-  transform: translateY(-2px);
-  text-decoration: none;
-}
-.info {
-  flex: 1;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-.title {
-  font-size: 18px;
-  font-weight: 600;
-  line-height: 1.45;
-}
-.meta {
-  display: grid;
-  grid-template-columns: 4em minmax(0, 1fr) minmax(0, 1.2fr);
-  gap: 4px 10px;
-  align-items: start;
-  font-size: 13px;
-  color: var(--muted);
-}
-.meta .meta-text {
-  display: block;
-  min-width: 0;
-  white-space: normal;
-  overflow-wrap: anywhere;
-  line-height: 1.6;
-}
-.empty {
-  padding: 28px 24px;
-  border: 1px dashed var(--border);
-  border-radius: 12px;
-  color: var(--muted);
-  text-align: center;
-}
-@media (max-width: 640px) {
-  header {
-    margin-bottom: 28px;
-  }
-  a.session {
-    gap: 14px;
-    padding: 16px 18px;
-  }
-  .title {
-    font-size: 20px;
-  }
-  .meta {
-    font-size: 15px;
-  }
-}
-"""
 
-ARTICLE_CSS = """
-.paper-header {
-  position: sticky;
-  top: 0;
-  z-index: 10;
-  margin-bottom: 24px;
-  padding: 16px 0 20px;
-  background: var(--bg);
-  border-bottom: 1px solid var(--border);
-}
-.original-title {
-  display: block;
-  width: 100%;
-  margin: 0 0 8px;
-  padding: 0;
-  border: 0;
-  background: none;
-  color: var(--muted);
-  font: inherit;
-  font-size: 15px;
-  line-height: 1.55;
-  letter-spacing: 0.01em;
-  text-align: left;
-  cursor: pointer;
-}
-.original-title:hover,
-.original-title[aria-expanded="true"] {
-  color: var(--fg);
-}
-.original-title::after {
-  content: "▸";
-  display: inline-block;
-  margin-left: 6px;
-  font-size: 12px;
-  transition: transform 0.15s;
-}
-.original-title[aria-expanded="true"]::after {
-  transform: rotate(90deg);
-}
-.paper-meta-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 8px 24px;
-  margin-top: 12px;
-  font-size: 14px;
-  color: var(--muted);
-}
-.paper-meta-grid[hidden] {
-  display: none;
-}
-.paper-links {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-  margin: 16px 0 0;
-  font-size: 15px;
-}
-.paper-links a,
-.paper-links button {
-  display: inline-block;
-  padding: 6px 12px;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  background: #fff;
-  color: var(--fg);
-  font: inherit;
-  line-height: 1.5;
-  cursor: pointer;
-}
-.paper-links a:hover,
-.paper-links button:hover {
-  border-color: var(--accent);
-  color: var(--fg);
-  text-decoration: none;
-}
-.paper-links .stats-toggle[aria-expanded="true"] {
-  border-color: var(--accent);
-  background: var(--quote-bg);
-  color: var(--accent);
-}
-.stats-panel {
-  margin: 0 0 32px;
-  scroll-margin-top: var(--header-offset, 220px);
-}
-.stats-panel[hidden] {
-  display: none;
-}
-.stats-article > :first-child {
-  margin-top: 0;
-}
-.toc {
-  margin: 0 0 32px;
-}
-.toc ul {
-  margin: 0;
-  padding-left: 0;
-  list-style: none;
-  font-size: 1rem;
-  line-height: 1.9;
-}
-.toc li {
-  margin: 2px 0;
-}
-.toc a {
-  color: var(--accent);
-}
-article h1 {
-  margin: 0 0 24px;
-  font-size: 32px;
-  line-height: 1.35;
-  letter-spacing: 0.02em;
-}
-article h2 {
-  margin: 34px 0 14px;
-  scroll-margin-top: var(--header-offset, 220px);
-  padding-top: 8px;
-  font-size: 1.25rem;
-  font-weight: 700;
-  line-height: 1.75rem;
-  letter-spacing: 0;
-}
-article h3 {
-  margin: 28px 0 10px;
-  font-size: 18px;
-  color: var(--muted);
-}
-article p {
-  margin: 0;
-  font-size: 1rem;
-  line-height: 1.95;
-  text-align: justify;
-  text-indent: 2em;
-}
-article ul, article ol {
-  margin: 0 0 18px;
-  padding-left: 1.5em;
-  font-size: 17px;
-}
-article li { margin: 6px 0; }
-article blockquote {
-  margin: 0 0 20px;
-  padding: 12px 18px;
-  background: var(--quote-bg);
-  border-left: 4px solid var(--accent);
-  border-radius: 0 8px 8px 0;
-}
-article code {
-  padding: 0.12em 0.35em;
-  background: var(--code-bg);
-  border-radius: 4px;
-  font-size: 0.92em;
-}
-article pre {
-  margin: 0 0 20px;
-  padding: 16px 18px;
-  background: var(--code-bg);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  overflow-x: auto;
-}
-article pre code { padding: 0; background: none; }
-article table {
-  width: 100%;
-  margin: 24px 0;
-  border-collapse: collapse;
-  font-size: 15px;
-}
-article th, article td {
-  padding: 10px 12px;
-  border: 1px solid var(--border);
-  color: var(--fg);
-  font-weight: 400;
-  text-align: left;
-  vertical-align: top;
-}
-article hr {
-  margin: 32px 0;
-  border: 0;
-  border-top: 1px solid var(--border);
-}
-.math-display {
-  margin: 20px 0;
-}
-.math-display .katex-display {
-  margin: 0;
-}
-article img {
-  display: block;
-  max-width: 100%;
-  height: auto;
-  margin: 0 auto;
-  border-radius: 8px;
-}
-article figure {
-  margin: 26px 0;
-}
-article figcaption {
-  margin: 12px 0 0;
-  color: var(--fg);
-  font-size: 1rem;
-  font-weight: 400;
-  line-height: 1.8;
-  text-align: left;
-}
-.data-block {
-  margin: 26px 0;
-}
-.data-block .block-caption {
-  margin: 0 0 12px;
-  color: var(--fg);
-  font-size: 1rem;
-  font-weight: 400;
-  line-height: 1.8;
-  text-indent: 0;
-  text-align: left;
-}
-.data-block table {
-  margin: 0;
-  font-size: 15px;
-}
-.table-scroll {
-  overflow-x: auto;
-}
-.data-block .regression-table {
-  min-width: 680px;
-  font-size: 12px;
-}
-.data-block .regression-table.wide {
-  min-width: 880px;
-}
-.data-block .regression-table th,
-.data-block .regression-table td {
-  padding: 6px 8px;
-  white-space: nowrap;
-}
-.data-block .table-note {
-  margin: 10px 0 0;
-  color: var(--muted);
-  font-size: 13px;
-  line-height: 1.7;
-  text-align: left;
-  text-indent: 0;
-}
-.summary-list {
-  margin: 0;
-  padding-left: 1.35em;
-  font-size: 15px;
-  line-height: 1.75;
-}
-.summary-list li {
-  margin: 6px 0;
-}
-.footnote {
-  margin: 0 0 12px;
-  padding-left: 1.5em;
-  color: var(--muted);
-  font-size: 14px;
-  line-height: 1.85;
-  text-indent: -1.5em;
-}
-.footnote .fn-num {
-  margin-right: 0.25em;
-  color: var(--accent);
-  font-weight: 600;
-}
-.fn-ref {
-  padding: 0 1px;
-  font-size: 0.72em;
-  line-height: 0;
-}
-.fn-ref a {
-  padding: 0 1px;
-}
-.fn-back {
-  margin-left: 0.35em;
-  color: var(--accent);
-  text-decoration: none;
-}
-.fn-back:hover {
-  text-decoration: none;
-}
-@media (max-width: 640px) {
-  article h1 {
-    font-size: 27px;
-  }
-  article p {
-    font-size: 17px;
-    line-height: 2;
-  }
-  article ul, article ol {
-    font-size: 17px;
-  }
-  .toc ul {
-    font-size: 17px;
-  }
-  article table {
-    font-size: 14px;
-  }
-  article pre {
-    font-size: 15px;
-  }
-  .paper-meta-grid {
-    grid-template-columns: minmax(0, 1fr);
-    font-size: 15px;
-  }
-  .paper-header {
-    padding: 12px 0 16px;
-    margin-bottom: 20px;
-  }
-}
-"""
+def load_styles(*names: str) -> str:
+    return "\n".join(
+        read_template(f"styles/{name}").strip() for name in names
+    )
+
+
+def script_tag(name: str) -> str:
+    return f"  <script>\n{read_template(f'scripts/{name}')}  </script>\n"
 
 
 @lru_cache(maxsize=None)
@@ -795,30 +368,11 @@ def home_page(items: list[tuple[Path, Path, dict]]) -> str:
     if not cards:
         cards.append('      <p class="empty">暂无文献。</p>')
 
-    return f"""<!DOCTYPE html>
-<html lang="zh-CN">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>文献阅读</title>
-  <style>
-{BASE_CSS.strip()}
-{HOME_CSS.strip()}
-  </style>
-</head>
-<body>
-  <main>
-    <header>
-      <h1>文献阅读</h1>
-    </header>
-
-    <section class="sessions" aria-label="文献列表">
-{chr(10).join(cards)}
-    </section>
-  </main>
-</body>
-</html>
-"""
+    return render_template(
+        "home.html",
+        styles=load_styles("base.css", "home.css"),
+        cards=chr(10).join(cards),
+    )
 
 
 def add_toc(body_html: str) -> tuple[str, str]:
@@ -847,82 +401,43 @@ def add_toc(body_html: str) -> tuple[str, str]:
     return body, toc_html
 
 
-def article_page(meta: dict, body_html: str, root_rel: str, literature_dir: Path) -> str:
-    body_html, toc_html = add_toc(body_html)
-
-    stats_path = literature_dir / "stats.md"
-    stats_html = ""
-    stats_button = ""
-    stats_panel = ""
-    stats_script = ""
-    header_script = '''  <script>
-    (function () {
-      var header = document.querySelector(".paper-header");
-      if (!header) return;
-      function updateOffset() {
-        document.documentElement.style.setProperty(
-          "--header-offset", header.offsetHeight + 16 + "px"
-        );
-      }
-      var metaToggle = header.querySelector(".meta-toggle");
-      var meta = document.getElementById("paper-meta");
-      if (metaToggle && meta) {
-        metaToggle.addEventListener("click", function () {
-          var open = meta.hidden;
-          meta.hidden = !open;
-          metaToggle.setAttribute("aria-expanded", String(open));
-          updateOffset();
-        });
-      }
-      updateOffset();
-      window.addEventListener("resize", updateOffset);
-      window.addEventListener("load", updateOffset);
-    })();
-  </script>
-'''
-    if stats_path.exists():
-        stats_body = markdown_to_html(stats_path.read_text(encoding="utf-8"))
-        stats_html = stats_body
-        stats_button = (
-            '<button type="button" class="stats-toggle" '
-            'aria-expanded="false" aria-controls="stats-panel">引用统计</button>'
-        )
-        stats_panel = f"""    <section class="stats-panel" id="stats-panel" aria-label="引用统计" hidden>
-      <article class="stats-article">
-{stats_body}
+def load_paper_panel(
+    literature_dir: Path, filename: str, panel_id: str, label: str
+) -> tuple[str, str, str]:
+    path = literature_dir / filename
+    if not path.exists():
+        return "", "", ""
+    body = markdown_to_html(path.read_text(encoding="utf-8"))
+    button = (
+        '<button type="button" class="panel-toggle" '
+        f'aria-expanded="false" aria-controls="{panel_id}">{label}</button>'
+    )
+    panel = f"""    <section class="paper-panel" id="{panel_id}" aria-label="{label}" hidden>
+      <article class="paper-panel-article">
+{body}
       </article>
     </section>
 """
-        stats_script = '''  <script>
-    (function () {
-      var toggle = document.querySelector(".stats-toggle");
-      var panel = document.getElementById("stats-panel");
-      if (!toggle || !panel) return;
-      function setOpen(open, scroll) {
-        panel.hidden = !open;
-        toggle.setAttribute("aria-expanded", String(open));
-        if (open) {
-          try {
-            history.replaceState(null, "", "#stats");
-          } catch (err) {}
-          if (scroll) panel.scrollIntoView({ behavior: "smooth", block: "start" });
-        } else {
-          try {
-            history.replaceState(null, "", location.pathname + location.search);
-          } catch (err) {}
-          toggle.focus();
-        }
-      }
-      toggle.addEventListener("click", function () {
-        setOpen(panel.hidden, true);
-      });
-      if (location.hash === "#stats") setOpen(true, false);
-    })();
-  </script>
-'''
+    return body, button, panel
+
+
+def article_page(meta: dict, body_html: str, root_rel: str, literature_dir: Path) -> str:
+    body_html, toc_html = add_toc(body_html)
+
+    stats_body, stats_button, stats_panel = load_paper_panel(
+        literature_dir, "stats.md", "stats-panel", "引用统计"
+    )
+    note_body, note_button, note_panel = load_paper_panel(
+        literature_dir, "note.md", "note-panel", "阅读笔记"
+    )
+    panels = stats_panel + note_panel
+
+    scripts = script_tag("paper-header.js")
+    if panels:
+        scripts += script_tag("paper-panels.js")
 
     katex_css = ""
-    if 'class="katex"' in body_html + stats_html:
+    if 'class="katex"' in body_html + stats_body + note_body:
         katex_css = (
             f'  <link rel="stylesheet" '
             f'href="{html.escape(root_rel)}assets/katex/katex.min.css">\n'
@@ -941,38 +456,26 @@ def article_page(meta: dict, body_html: str, root_rel: str, literature_dir: Path
         links.append('<a href="paper.pdf">查看 PDF 原文</a>')
     if stats_button:
         links.append(stats_button)
+    if note_button:
+        links.append(note_button)
     links_html = (
         f'      <p class="paper-links">{"".join(links)}</p>\n' if links else ""
     )
 
-    return f"""<!DOCTYPE html>
-<html lang="zh-CN">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{html.escape(page_title)}</title>
-{katex_css}  <style>
-{BASE_CSS.strip()}
-{ARTICLE_CSS.strip()}
-  </style>
-</head>
-<body>
-  <main>
-    <header class="paper-header">
-      <nav class="back"><a href="{html.escape(root_rel)}index.html">← 返回首页</a></nav>
-      <button type="button" class="original-title meta-toggle" aria-expanded="false" aria-controls="paper-meta">{html.escape(meta["title"])}</button>
-      <div class="paper-meta-grid" id="paper-meta" hidden>
-        {meta_html}
-      </div>
-{links_html}    </header>
-{stats_panel}    {toc_html}
-    <article>
-{body_html}
-    </article>
-  </main>
-{header_script}{stats_script}</body>
-</html>
-"""
+    return render_template(
+        "article.html",
+        page_title=html.escape(page_title),
+        katex_css=katex_css,
+        styles=load_styles("base.css", "article.css"),
+        root_rel=html.escape(root_rel),
+        original_title=html.escape(meta["title"]),
+        meta_html=meta_html,
+        links_html=links_html,
+        panels=panels,
+        toc_html=toc_html,
+        body_html=body_html,
+        scripts=scripts,
+    )
 
 
 def build() -> None:

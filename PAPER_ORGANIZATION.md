@@ -59,6 +59,11 @@ data/Boschma-2006-evolutionary-economic-geography
 - 统计作者信息时，如遇到同名作者或作者缩写不确定的情况，应使用 Crossref 等网站核实实际作者信息。
 - 修改或添加 `stats.md` 后，重新运行 `python3 build.py` 生成页面。
 
+## 阅读笔记（可选）
+
+- 如需为论文记录笔记，可在 `data/<literature>/` 下添加 `note.md`。
+- 修改或添加 `note.md` 后，重新运行 `python3 build.py` 生成页面。
+
 ## 注意事项
 
 - 整理表格时，需要依据 PDF 原文截图核对后再整理，不要直接依据转换后的 txt 文本，避免内容错乱。

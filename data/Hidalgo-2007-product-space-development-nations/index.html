@@ -132,19 +132,19 @@ a:hover { text-decoration: underline; }
   color: var(--fg);
   text-decoration: none;
 }
-.paper-links .stats-toggle[aria-expanded="true"] {
+.paper-links .panel-toggle[aria-expanded="true"] {
   border-color: var(--accent);
   background: var(--quote-bg);
   color: var(--accent);
 }
-.stats-panel {
+.paper-panel {
   margin: 0 0 32px;
   scroll-margin-top: var(--header-offset, 220px);
 }
-.stats-panel[hidden] {
+.paper-panel[hidden] {
   display: none;
 }
-.stats-article > :first-child {
+.paper-panel-article > :first-child {
   margin-top: 0;
 }
 .toc {
@@ -377,10 +377,10 @@ article figcaption {
       <div class="paper-meta-grid" id="paper-meta" hidden>
         <span class="meta-item"><span class="meta-label">作者：</span><span class="meta-text">C. A. Hidalgo, B. Klinger, A.-L. Barabási, R. Hausmann</span></span><span class="meta-item"><span class="meta-label">发表时间：</span><span class="meta-text">2007</span></span><span class="meta-item"><span class="meta-label">期刊：</span><span class="meta-text">Science</span></span><span class="meta-item"><span class="meta-label">DOI：</span><span class="meta-text">10.1126/science.1144581</span></span>
       </div>
-      <p class="paper-links"><a href="paper.pdf">查看 PDF 原文</a><button type="button" class="stats-toggle" aria-expanded="false" aria-controls="stats-panel">引用统计</button></p>
+      <p class="paper-links"><a href="paper.pdf">查看 PDF 原文</a><button type="button" class="panel-toggle" aria-expanded="false" aria-controls="stats-panel">引用统计</button></p>
     </header>
-    <section class="stats-panel" id="stats-panel" aria-label="引用统计" hidden>
-      <article class="stats-article">
+    <section class="paper-panel" id="stats-panel" aria-label="引用统计" hidden>
+      <article class="paper-panel-article">
 <h2>正文中出现次数较多的论文</h2>
 <p>正文共识别 29 次文献引用，涉及 24 篇不同论文。下表按出现次数 ≥2 截断，共 5 篇入表，占不同论文的 20.8%，覆盖全部引用次数的 34.5%。</p>
 <table>
@@ -504,28 +504,33 @@ article figcaption {
   </script>
   <script>
     (function () {
-      var toggle = document.querySelector(".stats-toggle");
-      var panel = document.getElementById("stats-panel");
-      if (!toggle || !panel) return;
-      function setOpen(open, scroll) {
+      var toggles = document.querySelectorAll(".panel-toggle");
+      if (!toggles.length) return;
+      function setOpen(toggle, panel, open, scroll) {
         panel.hidden = !open;
         toggle.setAttribute("aria-expanded", String(open));
         if (open) {
           try {
-            history.replaceState(null, "", "#stats");
+            history.replaceState(null, "", "#" + panel.id);
           } catch (err) {}
           if (scroll) panel.scrollIntoView({ behavior: "smooth", block: "start" });
         } else {
-          try {
-            history.replaceState(null, "", location.pathname + location.search);
-          } catch (err) {}
+          if (location.hash === "#" + panel.id) {
+            try {
+              history.replaceState(null, "", location.pathname + location.search);
+            } catch (err) {}
+          }
           toggle.focus();
         }
       }
-      toggle.addEventListener("click", function () {
-        setOpen(panel.hidden, true);
+      toggles.forEach(function (toggle) {
+        var panel = document.getElementById(toggle.getAttribute("aria-controls"));
+        if (!panel) return;
+        toggle.addEventListener("click", function () {
+          setOpen(toggle, panel, panel.hidden, true);
+        });
+        if (location.hash === "#" + panel.id) setOpen(toggle, panel, true, false);
       });
-      if (location.hash === "#stats") setOpen(true, false);
     })();
   </script>
 </body>
